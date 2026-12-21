@@ -1,9 +1,315 @@
 <!DOCTYPE html>
-<html>
-<head><title>My Profile</title></head>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rcindeirellan | Profile</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&family=Outfit:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, #1b2240 0%, #0d1121 55%, #070912 100%);
+      color: #f0f4ff;
+      font-family: 'Outfit', 'Kanit', sans-serif;
+      overflow: hidden;
+      padding: 20px;
+      position: relative;
+    }
+
+    /* พื้นหลังละอองดาวเคลื่อนไหว */
+    canvas#bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* แสงออร่าฟุ้งด้านหลังการ์ด */
+    .glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.28;
+      z-index: 0;
+      pointer-events: none;
+      animation: floatGlow 10s ease-in-out infinite alternate;
+    }
+    .glow-1 { background: #70D6FF; top: 10%; left: 15%; }
+    .glow-2 { background: #C8B6FF; bottom: 10%; right: 15%; animation-delay: -5s; }
+
+    @keyframes floatGlow {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(30px, -25px) scale(1.1); }
+    }
+
+    /* การ์ดโปรไฟล์สไตล์ Discord Glass */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 420px;
+      background: rgba(18, 22, 42, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(174, 239, 255, 0.22);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(112, 214, 255, 0.12);
+    }
+
+    /* แบนเนอร์ด้านบนการ์ด */
+    .banner {
+      height: 115px;
+      background: linear-gradient(125deg, #70D6FF, #C8B6FF, #5b7cfa);
+      background-size: 200% 200%;
+      animation: bannerShift 8s ease infinite;
+    }
+
+    @keyframes bannerShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .content {
+      padding: 0 24px 26px;
+    }
+
+    /* รูปโปรไฟล์ */
+    .avatar-wrap {
+      position: relative;
+      width: 92px;
+      height: 92px;
+      margin-top: -46px;
+      margin-bottom: 12px;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 5px solid #13182e;
+      background: linear-gradient(135deg, #70D6FF, #C8B6FF);
+      object-fit: cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #0d1121;
+      box-shadow: 0 0 18px rgba(112, 214, 255, 0.45);
+    }
+
+    /* จุดสถานะออนไลน์ */
+    .status-dot {
+      position: absolute;
+      bottom: 4px;
+      right: 4px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #43d17a;
+      border: 4px solid #13182e;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #ffffff;
+    }
+
+    .handle {
+      font-size: 0.88rem;
+      color: #9cb2d9;
+      margin-top: 2px;
+    }
+
+    .bio {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #d9e4ff;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .section-title {
+      margin-top: 18px;
+      margin-bottom: 10px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #AEEFFF;
+    }
+
+    /* โซน Achievements / Badges */
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(112, 214, 255, 0.12);
+      border: 1px solid rgba(112, 214, 255, 0.32);
+      color: #e6f7ff;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .badge.purple {
+      background: rgba(200, 182, 255, 0.14);
+      border-color: rgba(200, 182, 255, 0.35);
+      color: #f3ecff;
+    }
+
+    .badge:hover {
+      transform: translateY(-2px);
+      background: rgba(112, 214, 255, 0.24);
+    }
+
+    /* ปุ่มลิงก์ */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 11px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0d1121;
+      background: linear-gradient(90deg, #70D6FF, #C8B6FF);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn.secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: #e6eeff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
 <body>
-  <h1>Hello!</h1>
-  <p>Welcome to my personal page.</p>
+  <canvas id="bg"></canvas>
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="card">
+    <div class="banner"></div>
+    <div class="content">
+      <div class="avatar-wrap">
+        <!-- ถ้าอยากใส่รูปจริง ให้เปลี่ยน div นี้เป็น <img class="avatar" src="ลิงก์รูปของคุณ" alt="avatar"> -->
+        <div class="avatar">R</div>
+        <span class="status-dot" title="Online"></span>
+      </div>
+
+      <div class="name-row">
+        <h1>Rcindeirellan</h1>
+      </div>
+      <div class="handle">@Shorekeeperi • rcindeirellan.is-a.dev</div>
+
+      <div class="bio">
+        สวัสดี! ยินดีต้อนรับสู่หน้าโปรไฟล์ส่วนตัว ชอบแต่งระบบ Android, ทดลองเทคโนโลยี, เล่นเกม และตัดต่อคลิปสนุกๆ
+      </div>
+
+      <div class="section-title">Achievements & Badges</div>
+      <div class="badges">
+        <span class="badge">✨ Custom Domain Owner</span>
+        <span class="badge purple">🎮 Wuthering Waves Veteran</span>
+        <span class="badge">🛠️ Android Tweaker</span>
+        <span class="badge purple">🏆 All V4 Maxed</span>
+      </div>
+
+      <div class="links">
+        <a class="btn" href="https://github.com/Shorekeeperi" target="_blank">GitHub Profile</a>
+        <a class="btn secondary" href="javascript:void(0)" onclick="alert('ใส่ชื่อ Discord หรือลิงก์เชิญตรงนี้ได้เลย!')">Discord</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const canvas = document.getElementById('bg');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2 + 0.6,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: Math.random() > 0.5 ? '#AEEFFF' : '#C8B6FF'
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = 0.65;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
+
 
