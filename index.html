@@ -26,7 +26,7 @@
       position: relative;
     }
 
-    /* พื้นหลังขยับได้: แสงออร่า + ดาวระยิบระยับ */
+    /* พื้นหลังออร่า 2 ก้อนตามโครงเดิม (พัก aura-3 ชั่วคราว) */
     .bg-aura {
       position: fixed;
       inset: 0;
@@ -36,51 +36,37 @@
     }
 
     #sparkleCanvas {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
+      display: none;
     }
 
     .aura {
       position: absolute;
       border-radius: 50%;
       filter: blur(110px);
-      opacity: 0.42;
+      opacity: 0.36;
       animation: driftAura 12s ease-in-out infinite alternate;
     }
 
     .aura-1 {
-      width: 360px;
-      height: 360px;
+      width: 340px;
+      height: 340px;
       background: linear-gradient(135deg, #ffb86c, #c8b6ff);
-      top: -80px;
-      left: -80px;
+      top: -60px;
+      left: -60px;
     }
 
     .aura-2 {
-      width: 440px;
-      height: 440px;
+      width: 420px;
+      height: 420px;
       background: linear-gradient(135deg, #6d28d9, #f59e0b);
-      bottom: -120px;
-      right: -100px;
-      animation-delay: -4s;
-    }
-
-    .aura-3 {
-      width: 280px;
-      height: 280px;
-      background: radial-gradient(circle, rgba(112, 214, 255, 0.55), transparent 70%);
-      top: 40%;
-      left: 55%;
-      opacity: 0.28;
-      animation: driftAura 9s ease-in-out infinite alternate-reverse;
+      bottom: -100px;
+      right: -90px;
+      animation-delay: -5s;
     }
 
     @keyframes driftAura {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(28px, -24px) scale(1.1); }
-      100% { transform: translate(-18px, 22px) scale(0.95); }
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, -22px) scale(1.08); }
     }
 
     /* การ์ดโปรไฟล์: ไล่เฉดส้ม-ม่วงเข้มจากมุมขวาล่างเฉียงขึ้นไปหาโปรไฟล์ */
@@ -92,29 +78,25 @@
       background:
         linear-gradient(
           322deg,
-          rgba(59, 18, 108, 0.9) 0%,
-          rgba(124, 45, 112, 0.76) 34%,
-          rgba(180, 92, 46, 0.64) 66%,
-          rgba(26, 22, 44, 0.86) 100%
+          rgba(59, 18, 108, 0.92) 0%,
+          rgba(124, 45, 112, 0.78) 34%,
+          rgba(180, 92, 46, 0.66) 66%,
+          rgba(26, 22, 44, 0.88) 100%
         );
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 206, 145, 0.34);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 206, 145, 0.3);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow:
-        0 26px 75px rgba(0, 0, 0, 0.72),
-        0 0 42px rgba(168, 85, 247, 0.24),
-        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.68), 0 0 38px rgba(168, 85, 247, 0.2);
     }
 
-    /* แบนเนอร์ด้านบนการ์ด: GIF เล่นวนลูป + ล็อกเลเยอร์กันกระพริบ */
+    /* แบนเนอร์ด้านบนการ์ด: GIF เล่นวนลูป */
     .banner {
       position: relative;
       height: 152px;
       overflow: hidden;
       background: linear-gradient(135deg, #2b1d42 0%, #3b1c4a 55%, #1d162e 100%);
-      transform: translateZ(0);
     }
 
     .banner img {
@@ -125,11 +107,7 @@
       display: block;
       object-fit: cover;
       object-position: center 20%;
-      filter: brightness(0.96) saturate(1.18);
-      transform: translateZ(0);
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      will-change: transform;
+      filter: brightness(0.95) saturate(1.18);
     }
 
     .banner::after {
@@ -137,7 +115,7 @@
       position: absolute;
       inset: 0;
       z-index: 2;
-      background: linear-gradient(to bottom, rgba(16, 14, 32, 0.05), rgba(26, 22, 44, 0.68));
+      background: linear-gradient(to bottom, rgba(16, 14, 32, 0.05), rgba(26, 22, 44, 0.65));
       pointer-events: none;
     }
 
@@ -171,7 +149,7 @@
       object-fit: cover;
       object-position: center 25%;
       background: #1d2238;
-      box-shadow: 0 0 24px rgba(255, 196, 120, 0.56);
+      box-shadow: 0 0 24px rgba(255, 196, 120, 0.52);
     }
 
     /* สัญลักษณ์สถานะ: กำลังแก้ไข / กำลังแต่ง */
@@ -202,7 +180,7 @@
       50% { transform: scale(1.08); }
     }
 
-    /* ป้ายสเตตัส RIN (สไตล์กระจกเรืองแสงเฉพาะตัว) */
+    /* TEST A: ตัด backdrop-filter และอนิเมชันซ้อนออกจาก .rin-status */
     .rin-status {
       display: inline-flex;
       align-items: center;
@@ -210,18 +188,13 @@
       padding: 7px 14px;
       margin-bottom: 8px;
       border-radius: 14px;
-      background: linear-gradient(135deg, rgba(22, 16, 40, 0.72), rgba(54, 24, 72, 0.62));
+      background: rgba(26, 18, 46, 0.92);
       border: 1px solid rgba(255, 214, 153, 0.42);
-      box-shadow:
-        0 6px 20px rgba(0, 0, 0, 0.35),
-        0 0 16px rgba(200, 182, 255, 0.25);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       color: #fff6e5;
       font-size: 0.85rem;
       font-weight: 600;
       letter-spacing: 1.4px;
-      animation: floatStatus 3.4s ease-in-out infinite;
     }
 
     .rin-status .dot {
@@ -229,23 +202,12 @@
       height: 7px;
       border-radius: 50%;
       background: #70d6ff;
-      box-shadow: 0 0 10px #70d6ff;
-      animation: blinkDot 2s ease-in-out infinite;
+      box-shadow: 0 0 8px #70d6ff;
     }
 
     .rin-status .spark {
       color: #ffd180;
       font-size: 0.8rem;
-    }
-
-    @keyframes floatStatus {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-
-    @keyframes blinkDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     h1 {
@@ -303,7 +265,7 @@
       background: rgba(255, 184, 108, 0.18);
       border: 1px solid rgba(255, 214, 153, 0.36);
       color: #fff3e0;
-      transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, background 0.2s;
     }
 
     .badge.purple {
@@ -314,7 +276,6 @@
 
     .badge:hover {
       transform: translateY(-2px);
-      box-shadow: 0 4px 14px rgba(255, 209, 128, 0.22);
     }
 
     .links {
@@ -325,8 +286,6 @@
     }
 
     .btn {
-      position: relative;
-      overflow: hidden;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -341,23 +300,6 @@
       transition: transform 0.2s, filter 0.2s;
     }
 
-    .btn::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      transform: skewX(-20deg);
-      animation: shimmerBtn 4.2s infinite;
-    }
-
-    @keyframes shimmerBtn {
-      0%, 70% { left: -100%; }
-      100% { left: 160%; }
-    }
-
     .btn:hover {
       transform: translateY(-2px);
       filter: brightness(1.06);
@@ -368,25 +310,19 @@
       color: #f5efff;
       border: 1px solid rgba(255, 255, 255, 0.18);
     }
-
-    .btn.secondary::after {
-      display: none;
-    }
   </style>
 </head>
 <body>
   <div class="bg-aura">
     <div class="aura aura-1"></div>
     <div class="aura aura-2"></div>
-    <div class="aura aura-3"></div>
   </div>
 
-  <!-- ผืนดาวระยิบระยับเคลื่อนไหวได้ -->
   <canvas id="sparkleCanvas"></canvas>
 
   <main class="card">
     <div class="banner">
-      <img id="bannerGif" src="./bg.gif" alt="Profile banner" loading="eager" decoding="async" />
+      <img id="bannerGif" src="./bg.gif" alt="Profile banner" />
     </div>
     <div class="content">
       <div class="profile-top">
@@ -429,66 +365,5 @@
       </div>
     </div>
   </main>
-
-  <script>
-    const canvas = document.getElementById('sparkleCanvas');
-    const ctx = canvas.getContext('2d');
-    const colors = ['#ffd180', '#c8b6ff', '#70d6ff', '#aeefff', '#ffffff'];
-    let stars = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-
-    function createStars(count) {
-      stars = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 1.8 + 0.6,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        speedY: Math.random() * 0.28 + 0.08,
-        speedX: (Math.random() - 0.5) * 0.14,
-        alpha: Math.random(),
-        twinkle: Math.random() * 0.025 + 0.008,
-        dir: Math.random() > 0.5 ? 1 : -1
-      }));
-    }
-
-    function drawStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const s of stars) {
-        s.alpha += s.twinkle * s.dir;
-        if (s.alpha >= 1 || s.alpha <= 0.12) s.dir *= -1;
-        s.y -= s.speedY;
-        s.x += s.speedX;
-        if (s.y < -4) {
-          s.y = canvas.height + 4;
-          s.x = Math.random() * canvas.width;
-        }
-        if (s.x < -4) s.x = canvas.width + 4;
-        if (s.x > canvas.width + 4) s.x = -4;
-
-        ctx.save();
-        ctx.globalAlpha = Math.max(0.08, Math.min(1, s.alpha));
-        ctx.fillStyle = s.color;
-        ctx.shadowBlur = 10;
-        ctx.shadowColor = s.color;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      requestAnimationFrame(drawStars);
-    }
-
-    resizeCanvas();
-    createStars(58);
-    drawStars();
-    window.addEventListener('resize', () => {
-      resizeCanvas();
-      createStars(58);
-    });
-  </script>
 </body>
 </html>
