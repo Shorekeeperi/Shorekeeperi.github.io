@@ -18,7 +18,14 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: linear-gradient(155deg, #1b1833 0%, #101326 52%, #090b16 100%);
+      /* พื้นหลังแยกโซน/ตัดเฉดแบบมีมิติ รับกับสีบนการ์ด */
+      background-color: #0b0d17;
+      background-image:
+        radial-gradient(ellipse 68% 46% at 14% 12%, rgba(255, 77, 109, 0.24), transparent 62%),
+        radial-gradient(ellipse 58% 44% at 88% 18%, rgba(148, 163, 184, 0.22), transparent 60%),
+        radial-gradient(ellipse 64% 52% at 18% 88%, rgba(88, 101, 242, 0.26), transparent 64%),
+        radial-gradient(ellipse 56% 48% at 86% 86%, rgba(245, 158, 11, 0.2), transparent 62%),
+        linear-gradient(160deg, #161126 0%, #0b0d17 55%, #120e24 100%);
       color: #f4f7ff;
       font-family: 'Outfit', 'Kanit', sans-serif;
       overflow-x: hidden;
@@ -26,7 +33,7 @@
       position: relative;
     }
 
-    /* พื้นหลังออร่าอยู่กับที่ */
+    /* พื้นหลังออร่าแยกเฉด (อยู่กับที่ ไม่ขยับ) */
     .bg-aura {
       position: fixed;
       inset: 0;
@@ -38,24 +45,34 @@
     .aura {
       position: absolute;
       border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.34;
+      filter: blur(115px);
     }
 
     .aura-1 {
-      width: 340px;
-      height: 340px;
-      background: linear-gradient(135deg, #ffb86c, #c8b6ff);
-      top: -60px;
-      left: -60px;
+      width: 360px;
+      height: 360px;
+      background: conic-gradient(from 120deg, rgba(255, 77, 109, 0.36), rgba(168, 85, 247, 0.14), transparent 75%);
+      top: -90px;
+      left: -80px;
+      opacity: 0.72;
     }
 
     .aura-2 {
       width: 420px;
-      height: 420px;
-      background: linear-gradient(135deg, #6d28d9, #f59e0b);
-      bottom: -100px;
-      right: -90px;
+      height: 340px;
+      background: radial-gradient(circle at 35% 35%, rgba(112, 214, 255, 0.24), rgba(88, 101, 242, 0.2) 55%, transparent 75%);
+      bottom: -110px;
+      left: -70px;
+      opacity: 0.68;
+    }
+
+    .aura-3 {
+      width: 330px;
+      height: 330px;
+      background: radial-gradient(circle, rgba(203, 213, 225, 0.18), rgba(245, 158, 11, 0.12) 58%, transparent 76%);
+      top: 10%;
+      right: -110px;
+      opacity: 0.6;
     }
 
     /* ดาวระยิบระยับอยู่กับที่ด้วย CSS */
@@ -65,15 +82,15 @@
       z-index: 1;
       pointer-events: none;
       background-image:
-        radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 209, 128, 0.85), transparent),
-        radial-gradient(1.4px 1.4px at 26% 74%, rgba(200, 182, 255, 0.8), transparent),
-        radial-gradient(1.8px 1.8px at 42% 28%, rgba(112, 214, 255, 0.85), transparent),
+        radial-gradient(1.6px 1.6px at 12% 18%, rgba(255, 143, 177, 0.85), transparent),
+        radial-gradient(1.4px 1.4px at 26% 74%, rgba(112, 214, 255, 0.82), transparent),
+        radial-gradient(1.8px 1.8px at 42% 28%, rgba(226, 232, 240, 0.85), transparent),
         radial-gradient(1.3px 1.3px at 64% 16%, rgba(255, 255, 255, 0.8), transparent),
         radial-gradient(1.7px 1.7px at 78% 62%, rgba(255, 209, 128, 0.78), transparent),
-        radial-gradient(1.5px 1.5px at 88% 24%, rgba(174, 239, 255, 0.8), transparent),
-        radial-gradient(1.4px 1.4px at 18% 90%, rgba(255, 255, 255, 0.72), transparent),
+        radial-gradient(1.5px 1.5px at 88% 24%, rgba(203, 213, 225, 0.82), transparent),
+        radial-gradient(1.4px 1.4px at 18% 90%, rgba(129, 140, 248, 0.78), transparent),
         radial-gradient(1.6px 1.6px at 56% 86%, rgba(200, 182, 255, 0.75), transparent),
-        radial-gradient(1.2px 1.2px at 92% 84%, rgba(112, 214, 255, 0.75), transparent);
+        radial-gradient(1.2px 1.2px at 92% 84%, rgba(255, 184, 108, 0.75), transparent);
       animation: twinkleStatic 5.5s ease-in-out infinite alternate;
       contain: strict;
     }
@@ -102,7 +119,7 @@
       border: 1px solid rgba(255, 206, 145, 0.3);
       border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.68), 0 0 38px rgba(168, 85, 247, 0.2);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.72), 0 0 42px rgba(168, 85, 247, 0.22);
       contain: layout style paint;
     }
 
@@ -417,6 +434,7 @@
   <div class="bg-aura">
     <div class="aura aura-1"></div>
     <div class="aura aura-2"></div>
+    <div class="aura aura-3"></div>
   </div>
 
   <div class="static-sparkles" aria-hidden="true"></div>
@@ -480,7 +498,7 @@
         </a>
         <a class="btn discord" href="https://discord.gg/Sbp9cKmdz" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19.73 4.87a18.2 18.2 0 0 0-4.49-1.4.07.07 0 0 0-.07.03c-.19.35-.41.8-.56 1.15a16.8 16.8 0 0 0-5.04 0c-.15-.36-.37-.8-.56-1.15a.07.07 0 0 0-.07-.03 18.14 18.14 0 0 0-4.49 1.4.06.06 0 0 0-.03.03C1.1 9.15.3 13.32.7 17.44a.08.08 0 0 0 .03.05 18.32 18.32 0 0 0 5.51 2.78.07.07 0 0 0 .08-.03c.42-.58.8-1.19 1.12-1.83a.07.07 0 0 0-.04-.1 12.06 12.06 0 0 1-1.72-.82.07.07 0 0 1-.01-.12c.12-.09.23-.18.34-.27a.07.07 0 0 1 .07-.01c3.62 1.65 7.53 1.65 11.11 0a.07.07 0 0 1 .07 0c.11.1.23.19.34.28a.07.07 0 0 1 0 .12c-.55.32-1.13.6-1.72.82a.07.07 0 0 0-.04.1c.33.64.7 1.25 1.12 1.83a.07.07 0 0 0 .08.03 18.26 18.26 0 0 0 5.52-2.78.07.07 0 0 0 .03-.05c.47-4.77-.79-8.9-3.27-12.54a.06.06 0 0 0-.03-.03ZM8.68 14.92c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 1.99 2.22 0 1.23-.88 2.23-1.99 2.23Zm6.65 0c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 1.99 2.22 0 1.23-.87 2.23-1.99 2.23Z"/>
+            <path d="M19.73 4.87a18.2 18.2 0 0 0-4.49-1.4.07.07 0 0 0-.07.03c-.19.35-.41.8-.56 1.15a16.8 16.8 0 0 0-5.04 0c-.15-.36-.37-.8-.56-1.15a.07.07 0 0 0-.07-.03 18.14 18.14 0 0 0-4.49 1.4.06.06 0 0 0-.03.03C1.1 9.15.3 13.32.7 17.44a.08.08 0 0 0 .03.05 18.32 18.32 0 0 0 5.51 2.78.07.07 0 0 0 .08-.03c.42-.58.8-1.19 1.12-1.83a.07.07 0 0 0-.04-.1 12.06 12.06 0 0 1-1.72-.82.07.07 0 0 1-.01-.12c.12-.09.23-.18.34-.27a.07.07 0 0 1 .07-.01c3.62 1.65 7.53 1.65 11.11 0a.07.07 0 0 1 .07 0c.11.1.23.19.34.28a.07.07 0 0 1 0 .12c-.55.32-1.13.6-1.72.82a.07.07 0 0 0-.04.1c.33.64.7 1.25 1.12 1.83a.07.07 0 0 0 .08.03 18.26 18.26 0 0 0 5.52-2.78.07.07 0 0 0 .03-.05c.47-4.77-.79-8.9-3.27-12.54a.06.06 0 0 0-.03-.03ZM8.68 14.92c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 2.01 2.22 0 1.23-.88 2.23-1.99 2.23Zm6.65 0c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 1.99 2.22 0 1.23-.87 2.23-1.99 2.23Z"/>
           </svg>
           <span>Discord Server</span>
         </a>
