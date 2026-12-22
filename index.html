@@ -18,69 +18,66 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background: radial-gradient(circle at top, #1b2240 0%, #0d1121 55%, #070912 100%);
-      color: #f0f4ff;
+      background: #090c16;
+      color: #f4f7ff;
       font-family: 'Outfit', 'Kanit', sans-serif;
-      overflow: hidden;
+      overflow-x: hidden;
       padding: 20px;
       position: relative;
     }
 
-    /* พื้นหลังละอองดาวเคลื่อนไหว */
-    canvas#bg {
+    /* พื้นหลังวิดีโอเล่นวนลูป */
+    .video-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      pointer-events: none;
+      overflow: hidden;
     }
 
-    /* แสงออร่าฟุ้งด้านหลังการ์ด */
-    .glow {
+    .video-bg video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(4px) brightness(0.55) saturate(1.18);
+      transform: scale(1.06);
+    }
+
+    .video-overlay {
       position: fixed;
-      width: 380px;
-      height: 380px;
-      border-radius: 50%;
-      filter: blur(110px);
-      opacity: 0.28;
-      z-index: 0;
+      inset: 0;
+      z-index: 1;
+      background: radial-gradient(circle at top, rgba(255, 196, 120, 0.14), rgba(10, 14, 28, 0.72) 70%);
       pointer-events: none;
-      animation: floatGlow 10s ease-in-out infinite alternate;
-    }
-    .glow-1 { background: #70D6FF; top: 10%; left: 15%; }
-    .glow-2 { background: #C8B6FF; bottom: 10%; right: 15%; animation-delay: -5s; }
-
-    @keyframes floatGlow {
-      from { transform: translate(0, 0) scale(1); }
-      to { transform: translate(30px, -25px) scale(1.1); }
     }
 
-    /* การ์ดโปรไฟล์สไตล์ Discord Glass */
+    /* การ์ดโปรไฟล์สไตล์ Glassmorphism */
     .card {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       width: 100%;
-      max-width: 420px;
-      background: rgba(18, 22, 42, 0.62);
+      max-width: 430px;
+      background: rgba(16, 20, 36, 0.66);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(174, 239, 255, 0.22);
-      border-radius: 22px;
+      border: 1px solid rgba(255, 214, 153, 0.28);
+      border-radius: 24px;
       overflow: hidden;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 30px rgba(112, 214, 255, 0.12);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 196, 120, 0.14);
     }
 
-    /* แบนเนอร์ด้านบนการ์ด */
+    /* แบนเนอร์ด้านบนการ์ด (เล่นวิดีโอเล็กๆ ในการ์ดด้วย) */
     .banner {
-      height: 115px;
-      background: linear-gradient(125deg, #70D6FF, #C8B6FF, #5b7cfa);
-      background-size: 200% 200%;
-      animation: bannerShift 8s ease infinite;
+      position: relative;
+      height: 128px;
+      overflow: hidden;
+      background: linear-gradient(125deg, #ffb86c, #c8b6ff, #70d6ff);
     }
 
-    @keyframes bannerShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .banner video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9) saturate(1.2);
     }
 
     .content {
@@ -90,9 +87,9 @@
     /* รูปโปรไฟล์ */
     .avatar-wrap {
       position: relative;
-      width: 92px;
-      height: 92px;
-      margin-top: -46px;
+      width: 98px;
+      height: 98px;
+      margin-top: -49px;
       margin-bottom: 12px;
     }
 
@@ -100,59 +97,71 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 5px solid #13182e;
-      background: linear-gradient(135deg, #70D6FF, #C8B6FF);
+      border: 4px solid #14192d;
       object-fit: cover;
+      object-position: center 25%;
+      background: #1d2238;
+      box-shadow: 0 0 22px rgba(255, 198, 120, 0.45);
+    }
+
+    /* สัญลักษณ์เฉพาะตัว: กำลังแก้ไข / กำลังแต่ง (SVG ขนนกเรืองแสง) */
+    .status-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ffd180, #c8b6ff);
+      border: 3px solid #14192d;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      font-weight: 700;
-      color: #0d1121;
-      box-shadow: 0 0 18px rgba(112, 214, 255, 0.45);
+      box-shadow: 0 0 14px rgba(255, 209, 128, 0.7);
+      animation: pulseCraft 2.4s ease-in-out infinite;
     }
 
-    /* จุดสถานะออนไลน์ */
-    .status-dot {
-      position: absolute;
-      bottom: 4px;
-      right: 4px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #43d17a;
-      border: 4px solid #13182e;
+    .status-badge svg {
+      width: 16px;
+      height: 16px;
+      fill: #121626;
     }
 
-    .name-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+    @keyframes pulseCraft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
     }
 
     h1 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 700;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.4px;
       color: #ffffff;
     }
 
     .handle {
-      font-size: 0.88rem;
-      color: #9cb2d9;
+      font-size: 0.86rem;
+      color: #c8d4f0;
       margin-top: 2px;
     }
 
+    /* กล่องแนะนำตัวอักษรพิเศษ */
     .bio {
       margin-top: 14px;
-      font-size: 0.92rem;
-      line-height: 1.55;
-      color: #d9e4ff;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 12px 14px;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: #f6f8ff;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 214, 153, 0.22);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .bio-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 2px 0;
     }
 
     .section-title {
@@ -162,10 +171,9 @@
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 1.2px;
-      color: #AEEFFF;
+      color: #ffd79e;
     }
 
-    /* โซน Achievements / Badges */
     .badges {
       display: flex;
       flex-wrap: wrap;
@@ -176,24 +184,22 @@
       font-size: 0.78rem;
       padding: 6px 11px;
       border-radius: 999px;
-      background: rgba(112, 214, 255, 0.12);
-      border: 1px solid rgba(112, 214, 255, 0.32);
-      color: #e6f7ff;
+      background: rgba(255, 214, 153, 0.14);
+      border: 1px solid rgba(255, 214, 153, 0.35);
+      color: #fff2dc;
       transition: transform 0.2s, background 0.2s;
     }
 
     .badge.purple {
-      background: rgba(200, 182, 255, 0.14);
-      border-color: rgba(200, 182, 255, 0.35);
-      color: #f3ecff;
+      background: rgba(200, 182, 255, 0.16);
+      border-color: rgba(200, 182, 255, 0.38);
+      color: #f4eeff;
     }
 
     .badge:hover {
       transform: translateY(-2px);
-      background: rgba(112, 214, 255, 0.24);
     }
 
-    /* ปุ่มลิงก์ */
     .links {
       display: flex;
       flex-direction: column;
@@ -211,105 +217,64 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
-      color: #0d1121;
-      background: linear-gradient(90deg, #70D6FF, #C8B6FF);
+      color: #111524;
+      background: linear-gradient(90deg, #ffd180, #c8b6ff, #70d6ff);
       transition: transform 0.2s, filter 0.2s;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.08);
+      filter: brightness(1.06);
     }
 
     .btn.secondary {
       background: rgba(255, 255, 255, 0.08);
-      color: #e6eeff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #eef3ff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
   </style>
 </head>
 <body>
-  <canvas id="bg"></canvas>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+  <div class="video-bg">
+    <video src="bg.mp4" autoplay loop muted playsinline></video>
+  </div>
+  <div class="video-overlay"></div>
 
   <main class="card">
-    <div class="banner"></div>
+    <div class="banner">
+      <video src="bg.mp4" autoplay loop muted playsinline></video>
+    </div>
     <div class="content">
       <div class="avatar-wrap">
-        <!-- ถ้าอยากใส่รูปจริง ให้เปลี่ยน div นี้เป็น <img class="avatar" src="ลิงก์รูปของคุณ" alt="avatar"> -->
-        <div class="avatar">R</div>
-        <span class="status-dot" title="Online"></span>
+        <img class="avatar" src="avatar.png" alt="Rcindeirellan avatar" />
+        <span class="status-badge" title="Crafting / Editing">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.7 2.3a1 1 0 0 0-1.1-.2C13.6 4.4 8.6 9.3 6.2 15.2L4 20l4.8-2.2c5.9-2.4 10.8-7.4 13.1-13.4a1 1 0 0 0-1.2-2.1zM8.1 16.4l-1.9.9.9-1.9c1.5-3.6 4.1-6.8 7.4-9l2.6 2.6c-2.2 3.3-5.4 5.9-9 7.4z"/>
+          </svg>
+        </span>
       </div>
 
-      <div class="name-row">
-        <h1>Rcindeirellan</h1>
-      </div>
+      <h1>Rcindeirellan</h1>
       <div class="handle">@Shorekeeperi • rcindeirellan.is-a.dev</div>
 
       <div class="bio">
-        สวัสดี! ยินดีต้อนรับสู่หน้าโปรไฟล์ส่วนตัว ชอบแต่งระบบ Android, ทดลองเทคโนโลยี, เล่นเกม และตัดต่อคลิปสนุกๆ
+        <div class="bio-line">✦ 𝕊𝕚𝕝𝕧𝕖𝕣 ℙ𝕒𝕝𝕒𝕔𝕖 ℙ𝕝𝕒𝕪𝕖𝕣</div>
+        <div class="bio-line">✧ 𝕎𝕦𝕥𝕙𝕖𝕣𝕚𝕟𝕘 𝕎𝕒𝕧𝕖𝕤 ℙ𝕝𝕒𝕪𝕖𝕣</div>
       </div>
 
       <div class="section-title">Achievements & Badges</div>
       <div class="badges">
         <span class="badge">✨ Custom Domain Owner</span>
         <span class="badge purple">🎮 Wuthering Waves Veteran</span>
-        <span class="badge">🛠️ Android Tweaker</span>
+        <span class="badge">🏛️ Silver Palace Explorer</span>
         <span class="badge purple">🏆 All V4 Maxed</span>
       </div>
 
       <div class="links">
         <a class="btn" href="https://github.com/Shorekeeperi" target="_blank">GitHub Profile</a>
-        <a class="btn secondary" href="javascript:void(0)" onclick="alert('ใส่ชื่อ Discord หรือลิงก์เชิญตรงนี้ได้เลย!')">Discord</a>
+        <a class="btn secondary" href="javascript:void(0)" onclick="alert('Shorekeeperi')">Discord</a>
       </div>
     </div>
   </main>
-
-  <script>
-    const canvas = document.getElementById('bg');
-    const ctx = canvas.getContext('2d');
-    let particles = [];
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    for (let i = 0; i < 65; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2 + 0.6,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        color: Math.random() > 0.5 ? '#AEEFFF' : '#C8B6FF'
-      });
-    }
-
-    function animate() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = canvas.width;
-        if (p.x > canvas.width) p.x = 0;
-        if (p.y < 0) p.y = canvas.height;
-        if (p.y > canvas.height) p.y = 0;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.globalAlpha = 0.65;
-        ctx.fill();
-      }
-      requestAnimationFrame(animate);
-    }
-    animate();
-  </script>
 </body>
 </html>
-
-
