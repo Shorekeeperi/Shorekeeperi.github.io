@@ -217,7 +217,14 @@
       box-shadow: 0 0 8px #ff4d6d;
     }
 
-    /* ชื่อเล่นสีแบบไล่เฉด */
+    /* แถวชื่อ + แท็กซิลเวอร์ข้างหลังชื่อ */
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+    }
+
     h1 {
       font-size: 1.55rem;
       font-weight: 700;
@@ -229,39 +236,33 @@
       filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.45));
     }
 
-    /* แถวแฮนเดิล + แท็กซิลเวอร์ */
-    .handle-row {
-      display: flex;
-      flex-wrap: wrap;
+    .silver-tag {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 4px;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(241, 245, 249, 0.24), rgba(148, 163, 184, 0.16));
+      border: 1px solid rgba(226, 232, 240, 0.62);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
+      color: #f8fafc;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      line-height: 1;
+    }
+
+    .silver-tag svg {
+      width: 14px;
+      height: 14px;
+      display: block;
+      flex-shrink: 0;
     }
 
     .handle {
       font-size: 0.86rem;
       color: #e6dcff;
-    }
-
-    .silver-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(226, 232, 240, 0.22), rgba(148, 163, 184, 0.14));
-      border: 1px solid rgba(226, 232, 240, 0.55);
-      color: #f8fafc;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-
-    .silver-tag img {
-      width: 15px;
-      height: 15px;
-      object-fit: contain;
-      display: block;
+      margin-top: 4px;
     }
 
     .bio {
@@ -408,14 +409,23 @@
         </div>
       </div>
 
-      <h1>Rcindeirellan</h1>
-      <div class="handle-row">
-        <span class="handle">@Shorekeeperi • rcindeirellan.is-a.dev</span>
-        <span class="silver-tag">
-          <img src="./tag-silver.png" alt="Silver tag icon" decoding="async" />
+      <div class="name-row">
+        <h1>Rcindeirellan</h1>
+        <span class="silver-tag" aria-label="Silver tag">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <defs>
+              <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#94a3b8" />
+              </linearGradient>
+            </defs>
+            <path fill="url(#silverGrad)" d="M12 2l2.7 5.6L21 8.5l-4.5 4.4 1.1 6.3L12 16.2 6.4 19.2l1.1-6.3L3 8.5l6.3-.9L12 2z" />
+          </svg>
           <span>SILVER</span>
         </span>
       </div>
+      <div class="handle">@Shorekeeperi • rcindeirellan.is-a.dev</div>
 
       <div class="bio">
         <div class="bio-line">✦ 𝕊𝕚𝕝𝕧𝕖𝕣 ℙ𝕒𝕝𝕒𝕔𝕖 ℙ𝕝𝕒𝕪𝕖𝕣</div>
