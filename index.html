@@ -217,7 +217,7 @@
       box-shadow: 0 0 8px #ff4d6d;
     }
 
-    /* แถวชื่อ + แท็กซิลเวอร์ข้างหลังชื่อ */
+    /* แถวชื่อ + แท็กซิลเวอร์โลหะแท้ข้างหลังชื่อ */
     .name-row {
       display: flex;
       flex-wrap: wrap;
@@ -240,16 +240,27 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
-      background: linear-gradient(135deg, rgba(241, 245, 249, 0.24), rgba(148, 163, 184, 0.16));
-      border: 1px solid rgba(226, 232, 240, 0.62);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 12px rgba(0, 0, 0, 0.25);
-      color: #f8fafc;
+      background: linear-gradient(135deg, #64748b 0%, #94a3b8 28%, #cbd5e1 52%, #64748b 78%, #475569 100%);
+      border: 1px solid rgba(226, 232, 240, 0.72);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.55),
+        inset 0 -1px 2px rgba(15, 23, 42, 0.45),
+        0 4px 12px rgba(0, 0, 0, 0.35);
+      color: #0f172a;
       font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.8px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
       line-height: 1;
+    }
+
+    .silver-tag .silver-label {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 52%, #64748b 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(15, 23, 42, 0.7));
     }
 
     .silver-tag svg {
@@ -342,26 +353,48 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 8px;
-      padding: 11px;
+      gap: 9px;
+      padding: 11px 14px;
       border-radius: 12px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.9rem;
-      color: #141024;
-      background: linear-gradient(90deg, #ffd180, #d8b4fe, #70d6ff);
-      transition: transform 0.2s, filter 0.2s;
+      transition: transform 0.2s, filter 0.2s, box-shadow 0.2s;
+    }
+
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ปุ่ม GitHub: ผสมสีดำ/ชาร์โคลของ GitHub เข้ากับทองแชมเปญ–ม่วงอ่อน */
+    .btn.github {
+      color: #fff8eb;
+      background: linear-gradient(115deg, #161b22 0%, #2d233a 52%, #6b4c35 100%);
+      border: 1px solid rgba(255, 209, 128, 0.45);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    }
+
+    .btn.github svg {
+      fill: #ffd180;
+    }
+
+    /* ปุ่ม Discord: ผสม Blurple ของ Discord เข้ากับม่วง–ฟ้า Starlight */
+    .btn.discord {
+      color: #f4f7ff;
+      background: linear-gradient(115deg, #5865f2 0%, #6d4aff 55%, #38bdf8 100%);
+      border: 1px solid rgba(174, 239, 255, 0.45);
+      box-shadow: 0 6px 20px rgba(88, 101, 242, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    .btn.discord svg {
+      fill: #ffffff;
     }
 
     .btn:hover {
       transform: translateY(-2px);
-      filter: brightness(1.06);
-    }
-
-    .btn.secondary {
-      background: rgba(16, 13, 29, 0.48);
-      color: #f5efff;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      filter: brightness(1.08);
     }
 
     body.is-paused .static-sparkles {
@@ -415,14 +448,14 @@
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <defs>
               <linearGradient id="silverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="50%" stop-color="#cbd5e1" />
-                <stop offset="100%" stop-color="#94a3b8" />
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="48%" stop-color="#cbd5e1" />
+                <stop offset="100%" stop-color="#64748b" />
               </linearGradient>
             </defs>
             <path fill="url(#silverGrad)" d="M12 2l2.7 5.6L21 8.5l-4.5 4.4 1.1 6.3L12 16.2 6.4 19.2l1.1-6.3L3 8.5l6.3-.9L12 2z" />
           </svg>
-          <span>SILVER</span>
+          <span class="silver-label">SILVER</span>
         </span>
       </div>
       <div class="handle">@Shorekeeperi • rcindeirellan.is-a.dev</div>
@@ -439,8 +472,18 @@
       </div>
 
       <div class="links">
-        <a class="btn" href="https://github.com/Shorekeeperi" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
-        <a class="btn secondary" href="https://discord.gg/Sbp9cKmdz" target="_blank" rel="noopener noreferrer">Discord Server</a>
+        <a class="btn github" href="https://github.com/Shorekeeperi" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1.5a10.5 10.5 0 0 0-3.32 20.46c.52.1.72-.23.72-.5v-1.78c-2.94.64-3.56-1.26-3.56-1.26-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.07 1.62 1.09 1.62 1.09.94 1.61 2.47 1.15 3.07.88.1-.68.37-1.15.67-1.41-2.35-.27-4.82-1.17-4.82-5.22 0-1.15.41-2.1 1.09-2.84-.11-.27-.47-1.35.1-2.82 0 0 .89-.28 2.91 1.08a10.1 10.1 0 0 1 5.3 0c2.02-1.36 2.91-1.08 2.91-1.08.57 1.47.21 2.55.1 2.82.68.74 1.09 1.69 1.09 2.84 0 4.06-2.48 4.95-4.84 5.21.38.33.72.97.72 1.96v2.9c0 .28.19.61.73.5A10.5 10.5 0 0 0 12 1.5Z"/>
+          </svg>
+          <span>GitHub Profile</span>
+        </a>
+        <a class="btn discord" href="https://discord.gg/Sbp9cKmdz" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M19.73 4.87a18.2 18.2 0 0 0-4.49-1.4.07.07 0 0 0-.07.03c-.19.35-.41.8-.56 1.15a16.8 16.8 0 0 0-5.04 0c-.15-.36-.37-.8-.56-1.15a.07.07 0 0 0-.07-.03 18.14 18.14 0 0 0-4.49 1.4.06.06 0 0 0-.03.03C1.1 9.15.3 13.32.7 17.44a.08.08 0 0 0 .03.05 18.32 18.32 0 0 0 5.51 2.78.07.07 0 0 0 .08-.03c.42-.58.8-1.19 1.12-1.83a.07.07 0 0 0-.04-.1 12.06 12.06 0 0 1-1.72-.82.07.07 0 0 1-.01-.12c.12-.09.23-.18.34-.27a.07.07 0 0 1 .07-.01c3.62 1.65 7.53 1.65 11.11 0a.07.07 0 0 1 .07 0c.11.1.23.19.34.28a.07.07 0 0 1 0 .12c-.55.32-1.13.6-1.72.82a.07.07 0 0 0-.04.1c.33.64.7 1.25 1.12 1.83a.07.07 0 0 0 .08.03 18.26 18.26 0 0 0 5.52-2.78.07.07 0 0 0 .03-.05c.47-4.77-.79-8.9-3.27-12.54a.06.06 0 0 0-.03-.03ZM8.68 14.92c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 1.99 2.22 0 1.23-.88 2.23-1.99 2.23Zm6.65 0c-1.09 0-1.99-1-1.99-2.23 0-1.22.88-2.22 1.99-2.22 1.12 0 2.01 1.01 1.99 2.22 0 1.23-.87 2.23-1.99 2.23Z"/>
+          </svg>
+          <span>Discord Server</span>
+        </a>
       </div>
     </div>
   </main>
