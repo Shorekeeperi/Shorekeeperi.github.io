@@ -282,7 +282,7 @@
 
   <main class="card">
     <div class="banner">
-      <img id="bannerGif" src="./banner.gif" alt="Profile banner" />
+      <img id="bannerGif" src="./bg.gif" alt="Profile banner" />
     </div>
     <div class="content">
       <div class="avatar-wrap">
@@ -316,17 +316,5 @@
       </div>
     </div>
   </main>
-
-  <script>
-    // เปลี่ยนชื่อไฟล์ GIF ตรงนี้ได้ถ้าใช้ชื่อเดิมจากเครื่อง เช่น "./f07f0e91-b0ed-4443-80f0-e9690bc336ab.gif"
-    const BANNER_GIF = './banner.gif';
-    const bannerEl = document.getElementById('bannerGif');
-    if (bannerEl) {
-      bannerEl.src = BANNER_GIF;
-      bannerEl.addEventListener('error', () => {
-        bannerEl.style.display = 'none';
-      }, { once: true });
-    }
-  </script>
 </body>
 </html>
