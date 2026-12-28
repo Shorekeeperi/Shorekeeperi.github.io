@@ -2,835 +2,995 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#09172c">
-  <meta name="description" content="Rcindeirellan Gaming Hub — Silver Palace, Blox Fruits, and VIP Server.">
-  <title>Rcindeirellan | Gaming Hub</title>
-
-  <link rel="preconnect" href="https://imgeucdn.gamespress.com">
-  <link rel="preconnect" href="https://tr.rbxcdn.com">
-
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #081426;
-      --panel: #10243c;
-      --panel-light: #152d49;
-      --text: #edf5ff;
-      --muted: #a6b9d0;
-      --line: rgba(174, 208, 245, .15);
-      --blue: #38a9f5;
-      --silver: #c4d3f3;
-      --radius: 20px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 85px;
-    }
-
-    body {
-      min-height: 100vh;
-      color: var(--text);
-      background:
-        radial-gradient(ellipse at 8% 10%, rgba(116, 91, 211, .19), transparent 38%),
-        radial-gradient(ellipse at 92% 35%, rgba(20, 151, 224, .18), transparent 40%),
-        radial-gradient(ellipse at 45% 95%, rgba(93, 105, 179, .13), transparent 40%),
-        var(--bg);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.65;
-      overflow-x: hidden;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, a {
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    a:focus-visible {
-      outline: 2px solid #77c9ff;
-      outline-offset: 4px;
-    }
-
-    .container {
-      width: min(100% - 32px, 1060px);
-      margin-inline: auto;
-    }
-
-    /* NAVIGATION */
-
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(7, 18, 34, .92);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-
-    .nav-inner {
-      min-height: 64px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: .3px;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #7e8dce, #249fe8);
-      color: white;
-      font-size: 17px;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: .86rem;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover {
-      color: white;
-    }
-
-    .nav-vip {
-      padding: 7px 12px;
-      border-radius: 9px;
-      background: #167ac7;
-      color: white !important;
-      font-weight: 700;
-    }
-
-    /* HERO */
-
-    .hero {
-      padding: 64px 0 28px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border: 1px solid rgba(164, 194, 240, .2);
-      border-radius: 999px;
-      background: rgba(117, 146, 201, .09);
-      color: #c6d8f5;
-      font-size: .76rem;
-      letter-spacing: 1.5px;
-      font-weight: 700;
-    }
-
-    .hero h1 {
-      margin-top: 18px;
-      font-size: clamp(2rem, 6vw, 3.7rem);
-      line-height: 1.15;
-      letter-spacing: -.8px;
-      background: linear-gradient(100deg, #fff, #c8d8ff 48%, #72caff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 14px auto 0;
-      color: var(--muted);
-      font-size: .98rem;
-    }
-
-    /* VIP FEATURE */
-
-    .vip-section {
-      padding: 18px 0 54px;
-    }
-
-    .vip-panel {
-      position: relative;
-      overflow: hidden;
-      padding: 25px;
-      border-radius: 22px;
-      border: 1px solid rgba(95, 184, 255, .35);
-      background:
-        radial-gradient(ellipse at 100% 0%, rgba(39, 172, 255, .25), transparent 48%),
-        linear-gradient(120deg, #122e4d, #10233d 65%, #15385b);
-      box-shadow: 0 15px 45px rgba(0, 0, 0, .23);
-    }
-
-    .vip-panel::after {
-      content: "VIP";
-      position: absolute;
-      right: 20px;
-      top: 8px;
-      font-size: 5rem;
-      line-height: 1;
-      font-weight: 900;
-      color: rgba(177, 222, 255, .055);
-      pointer-events: none;
-    }
-
-    .vip-content {
-      position: relative;
-      z-index: 1;
-    }
-
-    .vip-label {
-      display: inline-block;
-      color: #81d1ff;
-      font-size: .74rem;
-      font-weight: 800;
-      letter-spacing: 1.8px;
-    }
-
-    .vip-panel h2 {
-      margin-top: 6px;
-      font-size: clamp(1.4rem, 4vw, 2rem);
-    }
-
-    .vip-panel p {
-      margin-top: 6px;
-      max-width: 580px;
-      color: #b7cce2;
-      font-size: .9rem;
-    }
-
-    .vip-button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      min-height: 44px;
-      margin-top: 17px;
-      padding: 10px 19px;
-      border-radius: 11px;
-      background: linear-gradient(110deg, #1686db, #43bcff);
-      color: white;
-      font-size: .9rem;
-      font-weight: 800;
-      box-shadow: 0 5px 20px rgba(31, 155, 235, .22);
-      transition: filter .18s, transform .18s;
-    }
-
-    .vip-button:hover {
-      filter: brightness(1.12);
-      transform: translateY(-2px);
-    }
-
-    .vip-note {
-      display: block;
-      margin-top: 9px;
-      color: #91aac5;
-      font-size: .75rem;
-    }
-
-    /* SECTION HEADING */
-
-    .section {
-      padding: 8px 0 58px;
-    }
-
-    .section-heading {
-      margin-bottom: 23px;
-    }
-
-    .section-heading h2 {
-      font-size: clamp(1.7rem, 4vw, 2.3rem);
-      letter-spacing: -.4px;
-    }
-
-    .section-heading p {
-      margin-top: 4px;
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    /* GAME GRID */
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .game-card {
-      min-width: 0;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(155deg, #142d49, #0e2037);
-      box-shadow: 0 12px 35px rgba(0, 0, 0, .19);
-    }
-
-    .game-banner {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      overflow: hidden;
-      background: #14243c;
-    }
-
-    .game-banner img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform .35s ease;
-    }
-
-    .game-card:hover .game-banner img {
-      transform: scale(1.025);
-    }
-
-    .game-banner::after {
-      content: "";
-      position: absolute;
-      inset: 35% 0 0;
-      background: linear-gradient(transparent, rgba(5, 13, 28, .78));
-      pointer-events: none;
-    }
-
-    .silver-banner {
-      background: linear-gradient(130deg, #504b98, #a7b9e9);
-    }
-
-    .blox-banner {
-      background: linear-gradient(130deg, #0b6386, #e08b37);
-    }
-
-    .banner-label {
-      position: absolute;
-      z-index: 2;
-      left: 17px;
-      bottom: 12px;
-      color: white;
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
-    }
-
-    .game-body {
-      padding: 19px;
-    }
-
-    .game-title {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 9px;
-    }
-
-    .game-title h3 {
-      font-size: 1.42rem;
-      line-height: 1.3;
-    }
-
-    .game-symbol {
-      display: grid;
-      place-items: center;
-      width: 31px;
-      height: 31px;
-      flex-shrink: 0;
-      border-radius: 9px;
-      background: rgba(190, 208, 255, .12);
-      border: 1px solid rgba(194, 215, 255, .2);
-      font-size: 1rem;
-    }
-
-    .game-description {
-      min-height: 76px;
-      margin-top: 10px;
-      color: #b3c4da;
-      font-size: .88rem;
-      line-height: 1.75;
-    }
-
-    /* CATEGORY TAGS: consistent dimensions */
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-top: 14px;
-    }
-
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 88px;
-      min-height: 29px;
-      padding: 4px 10px;
-      border: 1px solid rgba(173, 199, 233, .19);
-      border-radius: 7px;
-      color: #c1d3e8;
-      background: rgba(8, 21, 39, .35);
-      font-size: .73rem;
-      line-height: 1.2;
-      text-align: center;
-    }
-
-    /* BUTTONS */
-
-    .game-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 19px;
-    }
-
-    .action-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 39px;
-      padding: 8px 12px;
-      border: 1px solid rgba(179, 207, 242, .22);
-      border-radius: 9px;
-      background: rgba(10, 26, 46, .65);
-      color: #e3efff;
-      font-size: .79rem;
-      font-weight: 700;
-      transition: background .18s;
-    }
-
-    .action-btn:hover {
-      background: rgba(69, 119, 171, .3);
-    }
-
-    .silver-card {
-      border-top: 2px solid #a6b8ef;
-    }
-
-    .silver-card .game-symbol {
-      background: rgba(150, 155, 242, .17);
-    }
-
-    .blox-card {
-      border-top: 2px solid #31b9ee;
-    }
-
-    .blox-card .game-symbol {
-      background: rgba(44, 177, 229, .16);
-    }
-
-    .action-btn.primary {
-      background: linear-gradient(110deg, #1686d9, #3cbaff);
-      border-color: transparent;
-      color: white;
-    }
-
-    .action-btn.silver {
-      background: linear-gradient(110deg, #555b9e, #828fc5);
-      border-color: transparent;
-      color: white;
-    }
-
-    .official-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 17px;
-      color: #91cfff;
-      font-size: .82rem;
-      font-weight: 700;
-    }
-
-    .official-link:hover {
-      color: white;
-      text-decoration: underline;
-    }
-
-    /* FOOTER */
-
-    .footer {
-      border-top: 1px solid var(--line);
-      padding: 25px 0 32px;
-      color: #8da4be;
-      font-size: .8rem;
-      text-align: center;
-    }
-
-    .footer strong {
-      color: #dceaff;
-    }
-
-    .footer-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 17px;
-      margin-top: 11px;
-    }
-
-    .footer-links a:hover {
-      color: white;
-    }
-
-    /* MOBILE */
-
-    @media (max-width: 650px) {
-      .container {
-        width: min(100% - 28px, 520px);
-      }
-
-      .nav-inner {
-        min-height: 58px;
-      }
-
-      .nav-links {
-        gap: 11px;
-        font-size: .76rem;
-      }
-
-      .nav-vip {
-        padding: 6px 9px;
-      }
-
-      .hero {
-        padding-top: 45px;
-      }
-
-      .hero p {
-        font-size: .87rem;
-      }
-
-      .vip-section {
-        padding-bottom: 42px;
-      }
-
-      .vip-panel {
-        padding: 20px;
-      }
-
-      .vip-panel::after {
-        font-size: 4rem;
-      }
-
-      .games-grid {
-        grid-template-columns: 1fr;
-        gap: 17px;
-      }
-
-      .game-body {
-        padding: 16px;
-      }
-
-      .game-title h3 {
-        font-size: 1.3rem;
-      }
-
-      .game-description {
-        min-height: auto;
-      }
-
-      .section {
-        padding-bottom: 43px;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .nav-links {
-        gap: 8px;
-        font-size: .7rem;
-      }
-
-      .brand {
-        font-size: .84rem;
-      }
-
-      .game-actions {
-        gap: 7px;
-      }
-
-      .action-btn {
-        padding: 8px 10px;
-        font-size: .74rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *, *::before, *::after {
-        transition-duration: .01ms !important;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d19">
+<meta name="description" content="Rcindeirellan Gaming Hub — Silver Palace and Blox Fruits.">
+<title>Rcindeirellan | Gaming Hub</title>
+
+<style>
+:root {
+  color-scheme: dark;
+  --text: #f1f4ff;
+  --muted: #aab5ca;
+  --line: rgba(190,204,239,.13);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  background:
+    radial-gradient(ellipse at 8% 12%,
+      rgba(105,78,174,.18),transparent 36%),
+    radial-gradient(ellipse at 92% 38%,
+      rgba(17,107,142,.17),transparent 39%),
+    radial-gradient(ellipse at 55% 88%,
+      rgba(120,75,42,.10),transparent 35%),
+    linear-gradient(145deg,#080d19,#0b172b 48%,#101322);
+  font-family: system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 2px solid #b9d9ff;
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(100% - 32px,1080px);
+  margin-inline: auto;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(7,12,25,.88);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.nav-inner {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  color: white;
+  background: linear-gradient(135deg,#7773b8,#218ec4);
+  box-shadow: 0 5px 18px rgba(45,128,190,.2);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 19px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+
+.nav-links a:hover {
+  color: white;
+}
+
+.nav-links .nav-vip {
+  padding: 8px 13px;
+  border-radius: 10px;
+  color: white;
+  background: linear-gradient(110deg,#126ca8,#238fc9);
+  font-weight: 750;
+}
+
+/* HERO */
+
+.hero {
+  padding: 66px 0 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid rgba(190,204,239,.18);
+  border-radius: 999px;
+  background: rgba(110,126,176,.09);
+  color: #c9d6f4;
+  font-size: .73rem;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.hero h1 {
+  margin-top: 17px;
+  font-size: clamp(2rem,6vw,3.7rem);
+  line-height: 1.15;
+  background: linear-gradient(
+    100deg,#fff 10%,#cfc8ff 52%,#8bc9ed
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: .96rem;
+}
+
+/* VIP SERVER */
+
+.vip-section {
+  padding: 16px 0 55px;
+}
+
+.vip-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 27px;
+  border-radius: 24px;
+  border: 1px solid rgba(70,169,224,.30);
+  background:
+    radial-gradient(ellipse at 100% 0%,
+      rgba(38,151,209,.22),transparent 48%),
+    linear-gradient(125deg,#10233c,#101b32 58%,#172b45);
+  box-shadow: 0 18px 48px rgba(0,0,0,.24);
+}
+
+.vip-panel::after {
+  content: "VIP";
+  position: absolute;
+  z-index: -1;
+  right: 20px;
+  top: 0;
+  color: rgba(166,219,255,.055);
+  font-size: clamp(4rem,12vw,7rem);
+  font-weight: 950;
+  pointer-events: none;
+}
+
+.vip-label {
+  color: #83d2ff;
+  font-size: .73rem;
+  font-weight: 850;
+  letter-spacing: 1.8px;
+}
+
+.vip-panel h2 {
+  margin-top: 5px;
+  font-size: clamp(1.35rem,4vw,2rem);
+}
+
+.vip-panel p {
+  max-width: 620px;
+  margin-top: 7px;
+  color: #b8cbe0;
+  font-size: .9rem;
+}
+
+.vip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  margin-top: 17px;
+  padding: 9px 16px;
+  border-radius: 10px;
+  color: white;
+  font-size: .88rem;
+  font-weight: 800;
+  background: linear-gradient(110deg,#087fc2,#32b4e9);
+  box-shadow: 0 7px 22px rgba(25,149,211,.22);
+  transition: transform .18s,filter .18s;
+}
+
+.vip-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.vip-note {
+  display: block;
+  margin-top: 9px;
+  color: #91a9c4;
+  font-size: .75rem;
+}
+
+/* GAME SECTION */
+
+.section {
+  padding: 8px 0 60px;
+}
+
+.section-heading {
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-size: clamp(1.65rem,4vw,2.3rem);
+}
+
+.section-heading p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 20px;
+}
+
+/* GAME CARD THEMES */
+
+.game-card {
+  --accent: #9b91d9;
+  --accent-bright: #c9c0ff;
+  --card-top: #211e3c;
+  --card-bottom: #111a30;
+  --tag-bg: rgba(12,14,34,.62);
+  --button-a: #625b9d;
+  --button-b: #8177c2;
+
+  min-width: 0;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid color-mix(in srgb,var(--accent) 34%,transparent);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    160deg,var(--card-top),var(--card-bottom) 72%
+  );
+  box-shadow: 0 15px 40px rgba(0,0,0,.27);
+}
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(
+    90deg,transparent,var(--accent-bright),transparent
+  );
+  z-index: 3;
+}
+
+/* SILVER PALACE THEME */
+
+.silver-card {
+  --accent: #8d83c9;
+  --accent-bright: #c9baff;
+  --card-top: #211d3d;
+  --card-bottom: #10182d;
+  --tag-bg: rgba(13,13,35,.72);
+  --button-a: #51477f;
+  --button-b: #7669ad;
+}
+
+/* BLOX FRUITS THEME */
+
+.blox-card {
+  --accent: #b87337;
+  --accent-bright: #e6a65d;
+  --card-top: #282016;
+  --card-bottom: #151a25;
+  --tag-bg: rgba(28,18,10,.72);
+  --button-a: #96551f;
+  --button-b: #c17a35;
+}
+
+/* GAME BANNERS */
+
+.game-banner {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,var(--card-top),var(--card-bottom)
+  );
+}
+
+.game-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform .4s ease;
+}
+
+.game-card:hover .game-banner img {
+  transform: scale(1.025);
+}
+
+.game-banner::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  background: linear-gradient(
+    transparent,rgba(5,7,17,.82)
+  );
+  pointer-events: none;
+}
+
+.silver-banner {
+  background: #242044;
+}
+
+.blox-banner {
+  background: linear-gradient(130deg,#123b49,#633b20);
+}
+
+.banner-label {
+  position: absolute;
+  z-index: 2;
+  left: 17px;
+  bottom: 12px;
+  color: white;
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 9px rgba(0,0,0,.8);
+}
+
+/* GAME INFORMATION AREA */
+
+.game-body {
+  position: relative;
+  padding: 19px;
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      color-mix(in srgb,var(--accent) 15%,transparent),
+      transparent 58%
+    ),
+    linear-gradient(
+      160deg,var(--card-top),var(--card-bottom) 78%
+    );
+}
+
+.game-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.game-title h3 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+
+.game-symbol {
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--accent-bright);
+  font-size: 1.05rem;
+  border: 1px solid color-mix(
+    in srgb,var(--accent) 40%,transparent
+  );
+  background: color-mix(
+    in srgb,var(--accent) 17%,transparent
+  );
+}
+
+.game-description {
+  min-height: 78px;
+  margin-top: 10px;
+  color: #c0c6d8;
+  font-size: .88rem;
+  line-height: 1.75;
+}
+
+.game-description .english {
+  color: #9da9bf;
+}
+
+/* CATEGORY TAGS */
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 94px;
+  min-height: 30px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(
+    in srgb,var(--accent) 30%,transparent
+  );
+  border-radius: 8px;
+  color: #d0d1e2;
+  background: var(--tag-bg);
+  font-size: .72rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* GAME BUTTONS */
+
+.game-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid rgba(190,204,230,.19);
+  border-radius: 9px;
+  color: #e9edfa;
+  background: rgba(7,12,25,.48);
+  font-size: .78rem;
+  font-weight: 750;
+  transition: background .18s,transform .18s;
+}
+
+.action-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(110,125,165,.2);
+}
+
+.action-btn.game-primary {
+  color: white;
+  border-color: transparent;
+  background: linear-gradient(
+    110deg,var(--button-a),var(--button-b)
+  );
+}
+
+/* OFFICIAL GAME WEBSITE */
+
+.official-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  color: var(--accent-bright);
+  font-size: .82rem;
+  font-weight: 750;
+}
+
+.official-link:hover {
+  color: white;
+  text-decoration: underline;
+}
+
+/* ABOUT */
+
+.about-section {
+  padding: 0 0 48px;
+}
+
+.about-panel {
+  padding: 19px 21px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(12,20,37,.72);
+}
+
+.about-panel h2 {
+  font-size: 1.1rem;
+}
+
+.about-panel p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 0 32px;
+  color: #91a0b8;
+  font-size: .79rem;
+  text-align: center;
+}
+
+.footer strong {
+  color: #e0e9fa;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 17px;
+  margin-top: 11px;
+}
+
+.footer-links a:hover {
+  color: white;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width:700px) {
+  .container {
+    width: min(100% - 28px,540px);
+  }
+
+  .nav-inner {
+    min-height: 59px;
+    gap: 8px;
+  }
+
+  .brand {
+    gap: 8px;
+    font-size: .88rem;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+  }
+
+  .nav-links {
+    gap: 11px;
+    font-size: .77rem;
+  }
+
+  .nav-links .nav-vip {
+    padding: 7px 9px;
+  }
+
+  .hero {
+    padding-top: 45px;
+  }
+
+  .hero p {
+    font-size: .88rem;
+  }
+
+  .vip-section {
+    padding-bottom: 43px;
+  }
+
+  .vip-panel {
+    padding: 20px;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .game-body {
+    padding: 16px;
+  }
+
+  .game-title h3 {
+    font-size: 1.3rem;
+  }
+
+  .game-description {
+    min-height: 0;
+  }
+
+  .section {
+    padding-bottom: 44px;
+  }
+
+  .action-btn {
+    min-height: 37px;
+    padding: 8px 11px;
+    font-size: .76rem;
+  }
+}
+
+@media (max-width:370px) {
+  .brand {
+    font-size: .78rem;
+  }
+
+  .nav-links {
+    gap: 8px;
+    font-size: .71rem;
+  }
+
+  .nav-links .nav-vip {
+    padding: 6px 8px;
+  }
+
+  .action-btn {
+    padding: 7px 9px;
+    font-size: .72rem;
+  }
+
+  .tag {
+    min-width: 86px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,*::before,*::after {
+    transition-duration: .01ms !important;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <!-- NAVIGATION -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a class="brand" href="#" aria-label="Gaming Hub Home">
-        <span class="brand-mark">GH</span>
-        <span>Rcindeirellan</span>
-      </a>
+<!-- NAVIGATION -->
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-        <a class="nav-vip" href="#vip">VIP Server ↗</a>
-      </nav>
-    </div>
-  </header>
+<header class="navbar">
+  <div class="container nav-inner">
 
-  <main>
+    <a class="brand" href="#" aria-label="Gaming Hub Home">
+      <span class="brand-mark">GH</span>
+      <span>Rcindeirellan</span>
+    </a>
 
-    <!-- HERO -->
-    <section class="hero container">
-      <span class="eyebrow">✦ PERSONAL GAMING HUB</span>
-      <h1>Explore Your Next World.</h1>
-      <p>
-        พื้นที่รวมเกมที่ชื่นชอบ ข่าวสาร และช่องทางเข้าสู่เกม
-        <br>
-        A personal space for games, adventures and communities.
-      </p>
-    </section>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#games">Games</a>
+      <a href="#about">About</a>
+      <a class="nav-vip" href="#vip">VIP Server ↗</a>
+    </nav>
 
-    <!-- VIP SERVER FEATURE -->
-    <section class="vip-section container" id="vip">
-      <div class="vip-panel">
-        <div class="vip-content">
-          <span class="vip-label">★ FEATURED COMMUNITY</span>
-          <h2>Join My Blox Fruits VIP Server</h2>
-          <p>
-            เข้าร่วมเซิร์ฟเวอร์ส่วนตัวของผมใน Blox Fruits
-            ผ่านลิงก์ด้านล่างได้โดยตรง
-            <br>
-            Join my private server and start your adventure.
-          </p>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<section class="hero container">
+
+  <span class="eyebrow">
+    ✦ PERSONAL GAMING HUB
+  </span>
+
+  <h1>Explore Your Next World.</h1>
+
+  <p>
+    พื้นที่รวมเกมที่ชื่นชอบ ข้อมูลเกม และช่องทางเข้าสู่โลกของการผจญภัย
+    <br>
+    A personal hub for games, information and adventures.
+  </p>
+
+</section>
+
+<!-- VIP SERVER -->
+
+<section class="vip-section container" id="vip">
+
+  <div class="vip-panel">
+
+    <span class="vip-label">
+      ★ FEATURED COMMUNITY
+    </span>
+
+    <h2>Join My Blox Fruits VIP Server</h2>
+
+    <p>
+      เข้าร่วมเซิร์ฟเวอร์ส่วนตัวของผมใน Blox Fruits ผ่านปุ่มด้านล่าง
+      <br>
+      Join my private server and start your adventure.
+    </p>
+
+    <a
+      class="vip-button"
+      href="https://www.roblox.com/share?code=27fa5afc911de341b231992133103408&type=Server"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      ◈ Join VIP Server <span>↗</span>
+    </a>
+
+    <span class="vip-note">
+      ต้องมีบัญชี Roblox และแอป Roblox / Roblox account and app required.
+    </span>
+
+  </div>
+
+</section>
+
+<!-- FEATURED GAMES -->
+
+<section class="section container" id="games">
+
+  <div class="section-heading">
+    <h2>Featured Games</h2>
+    <p>เกมหลักของ Gaming Hub / Main Games</p>
+  </div>
+
+  <div class="games-grid">
+
+    <!-- SILVER PALACE -->
+
+    <article class="game-card silver-card">
+
+      <div class="game-banner silver-banner">
+
+        <img
+          src="assets/silver-palace-cover.jpg"
+          alt="Silver Palace game key visual"
+          width="1536"
+          height="1024"
+          fetchpriority="high"
+          decoding="async"
+        >
+
+        <span class="banner-label">
+          01 · ENTER SILVERNIA
+        </span>
+
+      </div>
+
+      <div class="game-body">
+
+        <div class="game-title">
+          <span class="game-symbol" aria-hidden="true">✧</span>
+          <h3>Silver Palace</h3>
+        </div>
+
+        <p class="game-description">
+          สำรวจมหานครสไตล์วิกตอเรียน สืบสวนคดี ค้นหาความลับ
+          และสัมผัสการผจญภัยในโลกของ Silver Palace
+          <br>
+          <span class="english">
+            Explore a mysterious Victorian-inspired city.
+          </span>
+        </p>
+
+        <div class="tags">
+          <span class="tag">Adventure</span>
+          <span class="tag">Exploration</span>
+          <span class="tag">Action RPG</span>
+        </div>
+
+        <div class="game-actions">
 
           <a
-            class="vip-button"
-            href="https://www.roblox.com/share?code=27fa5afc911de341b231992133103408&type=Server"
+            class="action-btn game-primary"
+            href="https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google"
             target="_blank"
             rel="noopener noreferrer"
           >
-            ◈ Join VIP Server <span>↗</span>
+            ✦ Silver Palace ↗
           </a>
 
-          <span class="vip-note">
-            Roblox account and app required.
-          </span>
+          <a
+            class="action-btn"
+            href="https://apps.apple.com/app/id6758292278"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            App Store ↗
+          </a>
+
         </div>
-      </div>
-    </section>
 
-    <!-- FEATURED GAMES -->
-    <section class="section container" id="games">
-      <div class="section-heading">
-        <h2>Featured Games</h2>
-        <p>เกมหลักของ Gaming Hub / Main Games</p>
-      </div>
-
-      <div class="games-grid">
-
-        <!-- SILVER PALACE -->
-        <article class="game-card silver-card">
-
-          <div class="game-banner silver-banner">
-            <img
-              src="https://imgeucdn.gamespress.com/cdn/files/Games%20Press/2026/12/100733-464dff01/KV02.png?bgcolor=transparent&format=png&mode=max&otf=y&quality=90&sky=383420dd201cbca08c830443bfe269748446c8c98d4d598f2705d7d2b1067247&w=1600"
-              alt="Silver Palace official key visual"
-              width="1600"
-              height="900"
-              fetchpriority="high"
-              decoding="async"
-            >
-            <span class="banner-label">01 · ENTER SILVERNIA</span>
-          </div>
-
-          <div class="game-body">
-            <div class="game-title">
-              <span class="game-symbol">✧</span>
-              <h3>Silver Palace</h3>
-            </div>
-
-            <p class="game-description">
-              สำรวจมหานครสไตล์วิกตอเรียน สืบสวนคดี
-              ค้นหาความลับ และสัมผัสการผจญภัยในโลกของ Silver Palace
-              <br>
-              Explore a mysterious Victorian-inspired city.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Adventure</span>
-              <span class="tag">Exploration</span>
-              <span class="tag">Action RPG</span>
-            </div>
-
-            <div class="game-actions">
-              <a
-                class="action-btn silver"
-                href="https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ✦ Silver Palace ↗
-              </a>
-
-              <a
-                class="action-btn"
-                href="https://apps.apple.com/app/id6758292278"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                App Store ↗
-              </a>
-            </div>
-
-            <a
-              class="official-link"
-              href="https://silverpalace.elementagames.com/en-us"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Official Silver Palace Website ↗
-            </a>
-          </div>
-        </article>
-
-        <!-- BLOX FRUITS -->
-        <article class="game-card blox-card">
-
-          <div class="game-banner blox-banner">
-            <img
-              src="https://tr.rbxcdn.com/180DAY-b37164ac3670211d5e7a0a7fa3ebed44/500/280/Image/Jpeg/noFilter"
-              alt="Blox Fruits official Roblox game artwork"
-              width="500"
-              height="280"
-              loading="lazy"
-              decoding="async"
-            >
-            <span class="banner-label">02 · SET SAIL & EXPLORE</span>
-          </div>
-
-          <div class="game-body">
-            <div class="game-title">
-              <span class="game-symbol">◈</span>
-              <h3>Blox Fruits</h3>
-            </div>
-
-            <p class="game-description">
-              ออกเดินทาง สำรวจเกาะ ต่อสู้กับศัตรู
-              และพัฒนาตัวละครในโลกของ Blox Fruits
-              <br>
-              Sail across the seas and discover your power.
-            </p>
-
-            <div class="tags">
-              <span class="tag">Roblox</span>
-              <span class="tag">Adventure</span>
-              <span class="tag">Action RPG</span>
-            </div>
-
-            <div class="game-actions">
-              <a
-                class="action-btn primary"
-                href="https://www.roblox.com/games/2753915549/Blox-Fruits"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                ◈ Blox Fruits ↗
-              </a>
-
-              <a
-                class="action-btn"
-                href="https://play.google.com/store/apps/details?id=com.roblox.client"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Google Play ↗
-              </a>
-
-              <a
-                class="action-btn"
-                href="https://apps.apple.com/th/app/roblox/id431946152"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                App Store ↗
-              </a>
-            </div>
-
-            <a
-              class="official-link"
-              href="https://www.roblox.com/games/2753915549/Blox-Fruits"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Official Blox Fruits Game Page ↗
-            </a>
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer" id="about">
-    <div class="container">
-      <strong>Rcindeirellan Gaming Hub</strong>
-
-      <p>
-        Independent personal gaming website.
-        <br>
-        Not affiliated with the game developers or publishers.
-      </p>
-
-      <div class="footer-links">
-        <a href="https://github.com/Shorekeeperi"
-           target="_blank"
-           rel="noopener noreferrer">
-          GitHub ↗
+        <a
+          class="official-link"
+          href="https://silverpalace.elementagames.com/en-us"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official Silver Palace Website ↗
         </a>
 
-        <a href="https://discord.gg/Sbp9cKmdz"
-           target="_blank"
-           rel="noopener noreferrer">
-          Discord ↗
-        </a>
+      </div>
+    </article>
+
+    <!-- BLOX FRUITS -->
+
+    <article class="game-card blox-card">
+
+      <div class="game-banner blox-banner">
+
+        <img
+          src="https://tr.rbxcdn.com/180DAY-b37164ac3670211d5e7a0a7fa3ebed44/500/280/Image/Jpeg/noFilter"
+          alt="Blox Fruits game artwork"
+          width="500"
+          height="280"
+          loading="lazy"
+          decoding="async"
+        >
+
+        <span class="banner-label">
+          02 · SET SAIL &amp; EXPLORE
+        </span>
+
       </div>
 
-      <p style="margin-top: 15px;">
-        © 2026 Rcindeirellan · Built with HTML & CSS
-      </p>
+      <div class="game-body">
+
+        <div class="game-title">
+          <span class="game-symbol" aria-hidden="true">◈</span>
+          <h3>Blox Fruits</h3>
+        </div>
+
+        <p class="game-description">
+          ออกเดินทาง สำรวจเกาะ ต่อสู้กับศัตรู
+          และพัฒนาตัวละครในโลกของ Blox Fruits
+          <br>
+          <span class="english">
+            Sail across the seas and discover your power.
+          </span>
+        </p>
+
+        <div class="tags">
+          <span class="tag">Roblox</span>
+          <span class="tag">Adventure</span>
+          <span class="tag">Action RPG</span>
+        </div>
+
+        <div class="game-actions">
+
+          <a
+            class="action-btn game-primary"
+            href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ◈ Blox Fruits ↗
+          </a>
+
+          <a
+            class="action-btn"
+            href="https://play.google.com/store/apps/details?id=com.roblox.client"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Google Play ↗
+          </a>
+
+          <a
+            class="action-btn"
+            href="https://apps.apple.com/th/app/roblox/id431946152"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            App Store ↗
+          </a>
+
+        </div>
+
+        <a
+          class="official-link"
+          href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official Blox Fruits Game Page ↗
+        </a>
+
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about-section container" id="about">
+
+  <div class="about-panel">
+
+    <h2>About This Hub</h2>
+
+    <p>
+      Rcindeirellan Gaming Hub เป็นเว็บไซต์ส่วนตัวที่จัดทำขึ้น
+      เพื่อรวบรวมเกมที่สนใจ ข้อมูลอ้างอิง
+      และช่องทางที่เกี่ยวข้องไว้ในที่เดียว
+      <br>
+      This is an independent fan-made website.
+      It is not affiliated with, endorsed by, sponsored by,
+      or operated by the game developers, publishers, or Roblox.
+      Game names and trademarks belong to their respective owners.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+  <div class="container">
+
+    <strong>Rcindeirellan Gaming Hub</strong>
+
+    <p>
+      Independent personal gaming website · Unofficial fan-made project
+    </p>
+
+    <div class="footer-links">
+
+      <a
+        href="https://github.com/Shorekeeperi"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub ↗
+      </a>
+
+      <a
+        href="https://discord.gg/Sbp9cKmdz"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Discord ↗
+      </a>
+
     </div>
-  </footer>
+
+    <p style="margin-top:14px;">
+      © 2026 Rcindeirellan · Built with HTML &amp; CSS
+    </p>
+
+  </div>
+
+</footer>
 
 </body>
 </html>
