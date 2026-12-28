@@ -154,8 +154,17 @@
     .about-panel p { margin: 7px 0; color: var(--muted); font-size: .88rem; }
     .footer { padding: 25px 0 32px; border-top: 1px solid var(--line); color: #91a5bd; font-size: .8rem; text-align: center; }
     .footer strong { color: #e3edff; }
-    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 17px; margin-top: 10px; }
-    .footer-links a:hover { color: white; text-decoration: underline; }
+    .footer-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 13px; }
+    .footer-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 38px; padding: 8px 13px; border: 1px solid var(--line);
+      border-radius: 10px; background: rgba(17, 37, 62, .72);
+      color: #dceaff; font-size: .8rem; font-weight: 750;
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .footer-links a:hover { color: white; background: rgba(35, 75, 112, .8); border-color: rgba(120, 190, 245, .42); transform: translateY(-1px); }
+    .footer-links a.discord-link { border-color: rgba(125, 145, 255, .35); background: rgba(75, 88, 190, .22); }
+    .footer-links a.github-link { border-color: rgba(190, 205, 230, .25); }
 
     @media (max-width: 680px) {
       .container { width: min(100% - 28px, 540px); }
@@ -311,6 +320,8 @@
       <strong>Rcindeirellan — Gaming Hub</strong>
       <div>Created independently for the gaming community.</div>
       <div class="footer-links">
+        <a class="discord-link" href="https://discord.gg/Sbp9cKmdz" target="_blank" rel="noopener noreferrer" aria-label="Join my Discord server">Discord ↗</a>
+        <a class="github-link" href="https://github.com/Shorekeeperi" target="_blank" rel="noopener noreferrer" aria-label="Visit my GitHub profile">GitHub Profile ↗</a>
         <a href="https://github.com/Shorekeeperi/Shorekeeperi.github.io" target="_blank" rel="noopener noreferrer">GitHub Repository ↗</a>
         <a href="https://shorekeeperi.github.io/" target="_blank" rel="noopener noreferrer">Live Website ↗</a>
       </div>
