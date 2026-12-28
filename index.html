@@ -1,374 +1,542 @@
+
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#081426">
-  <meta name="description" content="Rcindeirellan — personal profile, web project and gaming community links.">
-  <title>Rcindeirellan | Blue Silver Portfolio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071426">
+<meta name="description" content="Rcindeirellan Gaming Hub - Silver Palace, Blox Fruits and VIP Server.">
+<title>Rcindeirellan | Gaming Hub</title>
 
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07111f;
-      --panel: #101d31;
-      --panel-soft: #14243b;
-      --blue: #60a5fa;
-      --cyan: #67e8f9;
-      --silver: #dbeafe;
-      --muted: #9fb2ca;
-      --line: rgba(148, 190, 235, .2);
-      --radius: 22px;
-      --content: 960px;
-    }
+<style>
+:root {
+  --bg:#071426;
+  --panel:#10243d;
+  --panel2:#153454;
+  --blue:#3299ed;
+  --cyan:#85d9ff;
+  --silver:#dceaff;
+  --text:#f1f6ff;
+  --muted:#a9bdd5;
+  --line:rgba(160,200,240,.17);
+}
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #eef6ff;
-      background:
-        radial-gradient(ellipse at 12% 8%, rgba(37, 99, 235, .17), transparent 38rem),
-        radial-gradient(ellipse at 88% 58%, rgba(34, 211, 238, .10), transparent 34rem),
-        var(--bg);
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      line-height: 1.65;
-    }
+* {
+  box-sizing:border-box;
+  margin:0;
+}
 
-    a { color: inherit; }
-    a:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
-    .shell { width: min(var(--content), calc(100% - 32px)); margin-inline: auto; }
+html { scroll-behavior:smooth; }
 
-    .topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 20px 0;
-    }
-    .brand {
-      color: var(--silver);
-      font-weight: 800;
-      letter-spacing: .04em;
-      text-decoration: none;
-    }
-    .brand span { color: var(--blue); }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px 18px; }
-    .nav a {
-      color: var(--muted);
-      font-size: .88rem;
-      text-decoration: none;
-    }
-    .nav a:hover { color: var(--cyan); }
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%,#17345a 0%,transparent 45%),
+    radial-gradient(ellipse at 90% 60%,#102c4c 0%,transparent 40%),
+    var(--bg);
+  color:var(--text);
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.65;
+}
 
-    .hero {
-      overflow: hidden;
-      margin: 14px 0 26px;
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      background: linear-gradient(145deg, rgba(20, 36, 59, .96), rgba(8, 20, 38, .96));
-      box-shadow: 0 24px 70px rgba(0, 0, 0, .34);
-    }
-    .banner {
-      position: relative;
-      height: clamp(180px, 32vw, 290px);
-      overflow: hidden;
-      background: linear-gradient(120deg, #102b4d, #17243d 55%, #0b1628);
-    }
-    .banner img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 28%;
-    }
-    .banner::after {
-      content: "";
-      position: absolute;
-      inset: 35% 0 0;
-      background: linear-gradient(transparent, rgba(8, 20, 38, .68));
-      pointer-events: none;
-    }
-    .hero-body { padding: 0 clamp(18px, 4vw, 34px) 30px; }
-    .identity {
-      display: flex;
-      align-items: end;
-      gap: 18px;
-      margin-top: -48px;
-      position: relative;
-    }
-    .avatar {
-      width: 104px;
-      height: 104px;
-      flex: 0 0 auto;
-      object-fit: cover;
-      border: 4px solid #10213a;
-      border-radius: 50%;
-      background: #17243d;
-      box-shadow: 0 8px 28px rgba(0, 0, 0, .4), 0 0 0 1px rgba(103, 232, 249, .35);
-    }
-    .status {
-      margin-bottom: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border: 1px solid rgba(103, 232, 249, .3);
-      border-radius: 999px;
-      color: #b8f5ff;
-      background: rgba(8, 25, 45, .9);
-      font-size: .84rem;
-      font-weight: 700;
-    }
-    .status::before {
-      content: "";
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #67e8f9;
-      box-shadow: 0 0 10px #67e8f9;
-    }
-    h1 {
-      margin: 18px 0 2px;
-      color: var(--silver);
-      font-size: clamp(1.8rem, 5vw, 2.55rem);
-      line-height: 1.15;
-      letter-spacing: -.035em;
-    }
-    .handle { color: var(--muted); font-size: .92rem; overflow-wrap: anywhere; }
-    .intro { max-width: 680px; margin: 18px 0 0; color: #c8d8ec; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .chip {
-      padding: 6px 11px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: #cfe7ff;
-      background: rgba(96, 165, 250, .09);
-      font-size: .78rem;
-    }
+a { color:inherit; }
 
-    .section { margin: 28px 0; }
-    .section-heading {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 0 0 13px;
-      color: var(--silver);
-      font-size: 1.15rem;
-    }
-    .section-heading::before {
-      content: "";
-      width: 4px;
-      height: 1.15em;
-      border-radius: 4px;
-      background: linear-gradient(var(--cyan), var(--blue));
-    }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-    .panel {
-      min-width: 0;
-      padding: 19px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: linear-gradient(145deg, rgba(20, 36, 59, .88), rgba(12, 26, 45, .92));
-    }
-    .panel h3 { margin: 0 0 6px; color: #e5f2ff; font-size: 1rem; }
-    .panel p { margin: 0; color: var(--muted); font-size: .9rem; }
-    .eyebrow {
-      display: inline-block;
-      margin-bottom: 8px;
-      color: var(--cyan);
-      font-size: .72rem;
-      font-weight: 800;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-    }
-    .project-link {
-      display: inline-flex;
-      margin-top: 13px;
-      color: #9ed5ff;
-      font-size: .88rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .project-link:hover { color: var(--cyan); }
+.container {
+  width:min(1050px,calc(100% - 30px));
+  margin:auto;
+}
 
-    .link-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .link-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 15px 17px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      color: #e8f4ff;
-      background: #12243b;
-      text-decoration: none;
-      transition: border-color .18s ease, background-color .18s ease, transform .18s ease;
-    }
-    .link-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(103, 232, 249, .55);
-      background: #172d49;
-    }
-    .link-card small { display: block; color: var(--muted); font-size: .76rem; }
-    .arrow { color: var(--cyan); font-size: 1.1rem; }
+header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:20px 0;
+  gap:12px;
+}
 
-    .notice {
-      padding: 15px 17px;
-      border-left: 3px solid var(--blue);
-      border-radius: 0 13px 13px 0;
-      color: #c4d7ec;
-      background: rgba(96, 165, 250, .08);
-      font-size: .88rem;
-    }
-    footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 8px 18px;
-      margin: 34px 0 24px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: #8299b5;
-      font-size: .78rem;
-    }
-    footer a { color: #a8d8ff; text-decoration: none; }
+.logo {
+  text-decoration:none;
+  font-weight:900;
+  letter-spacing:2px;
+  font-size:1rem;
+}
 
-    @media (max-width: 620px) {
-      .topbar { align-items: flex-start; flex-direction: column; }
-      .nav { gap: 8px 14px; }
-      .grid, .link-list { grid-template-columns: 1fr; }
-      .identity { gap: 13px; }
-      .avatar { width: 88px; height: 88px; }
-      .hero-body { padding-bottom: 24px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; }
-    }
-  </style>
+.logo span {
+  display:block;
+  color:var(--cyan);
+  font-size:.65rem;
+  letter-spacing:4px;
+}
+
+nav {
+  display:flex;
+  gap:18px;
+}
+
+nav a {
+  text-decoration:none;
+  color:var(--muted);
+  font-size:.85rem;
+}
+
+nav a:hover { color:var(--cyan); }
+
+.hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:55px 30px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:linear-gradient(110deg,#0d213c,#102e50);
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(90deg,rgba(5,17,34,.94),rgba(5,17,34,.55)),
+    url("./bg.gif") center/cover;
+  opacity:.8;
+}
+
+.eyebrow {
+  color:var(--cyan);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:3px;
+}
+
+.hero h1 {
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  line-height:1.1;
+  margin:12px 0;
+}
+
+.hero p {
+  max-width:580px;
+  color:#c0d4e9;
+}
+
+.btn {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  padding:12px 18px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:800;
+  transition:filter .2s,transform .2s;
+}
+
+.btn:hover {
+  filter:brightness(1.12);
+  transform:translateY(-2px);
+}
+
+.primary {
+  background:linear-gradient(110deg,#1680e7,#4cbaff);
+  color:white;
+}
+
+.secondary {
+  background:#102b49;
+  border:1px solid var(--line);
+  color:var(--silver);
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:22px;
+}
+
+/* VIP SERVER */
+
+.vip {
+  margin-top:22px;
+  padding:28px;
+  border:1px solid rgba(133,217,255,.4);
+  border-radius:22px;
+  background:linear-gradient(120deg,#124b83,#102c50);
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+}
+
+.vip-label {
+  color:#b9eaff;
+  font-size:.75rem;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.vip h2 {
+  font-size:clamp(1.6rem,5vw,2.3rem);
+  margin:7px 0;
+}
+
+.vip p {
+  color:#c5dcf2;
+  margin-bottom:18px;
+}
+
+.vip-button {
+  width:100%;
+  min-height:58px;
+  background:linear-gradient(110deg,#b8eaff,#58bdff);
+  color:#071426;
+  font-size:1rem;
+  border-radius:14px;
+  box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+/* GAME SECTIONS */
+
+section {
+  padding-top:55px;
+}
+
+.section-heading {
+  margin-bottom:18px;
+}
+
+.section-heading h2 {
+  font-size:2rem;
+}
+
+.section-heading p {
+  color:var(--muted);
+}
+
+.games {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+
+.game {
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--panel);
+}
+
+.game-cover {
+  height:190px;
+  display:flex;
+  align-items:end;
+  padding:18px;
+  background:linear-gradient(135deg,#1b507a,#10243d);
+  background-size:cover;
+  background-position:center;
+}
+
+.silver-cover {
+  background-image:
+    linear-gradient(0deg,#071426,transparent),
+    url("./assets/silver-palace-cover.webp"),
+    linear-gradient(135deg,#315a7b,#192c4a);
+}
+
+.blox-cover {
+  background-image:
+    linear-gradient(0deg,#071426,transparent),
+    url("./assets/blox-fruits-cover.webp"),
+    linear-gradient(135deg,#176b91,#183653);
+}
+
+.game-cover span {
+  font-size:.75rem;
+  letter-spacing:2px;
+  font-weight:800;
+  color:#d8edff;
+}
+
+.game-content {
+  padding:20px;
+}
+
+.game-content h3 {
+  font-size:1.5rem;
+}
+
+.game-content p {
+  color:var(--muted);
+  margin:10px 0 16px;
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin-bottom:18px;
+}
+
+.tag {
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:4px 10px;
+  color:#c5d9ef;
+  font-size:.75rem;
+}
+
+.community {
+  padding:24px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--panel);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+
+.community p {
+  color:var(--muted);
+}
+
+footer {
+  border-top:1px solid var(--line);
+  margin-top:55px;
+  padding:25px 0;
+  color:var(--muted);
+  font-size:.8rem;
+}
+
+footer a {
+  text-decoration:none;
+  color:var(--cyan);
+}
+
+:focus-visible {
+  outline:3px solid var(--cyan);
+  outline-offset:3px;
+}
+
+@media(max-width:650px) {
+  .games { grid-template-columns:1fr; }
+  .hero { padding:40px 20px; }
+  nav { gap:10px; }
+  nav a { font-size:.75rem; }
+  .game-cover { height:165px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto !important;
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
 </head>
 
 <body>
-  <header class="shell topbar">
-    <a class="brand" href="#home">RCINDEIRELLAN<span>.</span></a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#about">About</a>
-      <a href="#projects">Projects</a>
-      <a href="#interests">Interests</a>
-      <a href="#connect">Connect</a>
-    </nav>
-  </header>
 
-  <main class="shell" id="home">
-    <section class="hero" aria-labelledby="profile-name">
-      <div class="banner">
-        <img src="./bg.gif" alt="Animated profile artwork" width="960" height="290" fetchpriority="high">
-      </div>
-      <div class="hero-body">
-        <div class="identity">
-          <img class="avatar" src="./avatar.png" alt="Rcindeirellan profile avatar" width="104" height="104">
-          <span class="status">Personal website</span>
-        </div>
+<header class="container">
+  <a class="logo" href="#home">
+    RCINDEIRELLAN
+    <span>GAMING HUB</span>
+  </a>
 
-        <h1 id="profile-name">Rcindeirellan</h1>
-        <div class="handle">@Shorekeeperi · Personal web space</div>
-        <p class="intro">
-          Welcome to my personal website. This is a place to share my interests,
-          small web projects, and communities I enjoy. I am learning and improving
-          my skills through hands-on experiments.
-        </p>
-        <div class="chips" aria-label="Interests">
-          <span class="chip">HTML &amp; CSS</span>
-          <span class="chip">Learning to code</span>
-          <span class="chip">Gaming</span>
-          <span class="chip">Wuthering Waves</span>
-        </div>
-      </div>
-    </section>
+  <nav>
+    <a href="#games">Games</a>
+    <a href="#vip">VIP Server</a>
+    <a href="#community">Community</a>
+  </nav>
+</header>
 
-    <section class="section" id="about">
-      <h2 class="section-heading">About this site</h2>
-      <div class="panel">
-        <p>
-          This website is a personal front-end project built with standard HTML
-          and CSS. I use it to practise page structure, responsive design,
-          accessibility, and lightweight styling. The page is kept framework-free
-          so it can be hosted as a static site.
-        </p>
-      </div>
-    </section>
+<main class="container">
 
-    <section class="section" id="projects">
-      <h2 class="section-heading">Projects</h2>
-      <div class="grid">
-        <article class="panel">
-          <span class="eyebrow">Personal website</span>
-          <h3>Rcindeirellan Profile</h3>
-          <p>
-            A responsive profile page with an animated banner, personal
-            introduction, and links to my online profiles and communities.
-          </p>
-          <a class="project-link" href="https://github.com/Shorekeeperi/Shorekeeperi.github.io" target="_blank" rel="noopener noreferrer">
-            View source on GitHub ↗
-          </a>
-        </article>
-        <article class="panel">
-          <span class="eyebrow">Learning journey</span>
-          <h3>Learning by building</h3>
-          <p>
-            I am practising web development concepts and exploring programming.
-            More projects will be added here as they are completed.
-          </p>
-          <a class="project-link" href="https://github.com/Shorekeeperi" target="_blank" rel="noopener noreferrer">
-            Explore my GitHub ↗
-          </a>
-        </article>
-      </div>
-    </section>
+  <section class="hero" id="home">
+    <div class="eyebrow">GAMES · COMMUNITY · ADVENTURE</div>
 
-    <section class="section" id="interests">
-      <h2 class="section-heading">Interests &amp; communities</h2>
-      <div class="grid">
-        <article class="panel">
-          <span class="eyebrow">Games</span>
-          <h3>Wuthering Waves &amp; Silver Palace</h3>
-          <p>Games and creative worlds that I enjoy following in my free time.</p>
-        </article>
-        <article class="panel">
-          <span class="eyebrow">Community</span>
-          <h3>Blox Fruits VIP Server</h3>
-          <p>Join the private server using the Roblox invitation link below.</p>
-          <a class="project-link" href="https://www.roblox.com/share?code=27fa5afc911de341b231992133103408&amp;type=Server" target="_blank" rel="noopener noreferrer">
-            Open VIP Server invite ↗
-          </a>
-        </article>
-      </div>
-    </section>
+    <h1>Welcome to my<br>Gaming Hub.</h1>
 
-    <section class="section" id="connect">
-      <h2 class="section-heading">Connect</h2>
-      <div class="link-list">
-        <a class="link-card" href="https://github.com/Shorekeeperi" target="_blank" rel="noopener noreferrer">
-          <span><strong>GitHub</strong><small>Code and repositories</small></span><span class="arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="link-card" href="https://discord.gg/Sbp9cKmdz" target="_blank" rel="noopener noreferrer">
-          <span><strong>Discord</strong><small>Community server</small></span><span class="arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
-
-    <p class="notice">
-      This site is a personal project and is updated as I learn. Project descriptions
-      reflect the current work; new examples will be added when they are ready.
+    <p>
+      พื้นที่รวมเกมที่ผมเล่น ข้อมูลเกมที่น่าสนใจ
+      และช่องทางเข้าร่วม Community
+      <br>
+      Explore games, discover information and play together.
     </p>
-  </main>
 
-  <footer class="shell">
-    <span>© 2026 Rcindeirellan</span>
-    <span>Built with HTML &amp; CSS · Hosted with GitHub Pages</span>
-  </footer>
+    <div class="actions">
+      <a class="btn primary" href="#vip">Join VIP Server ↗</a>
+      <a class="btn secondary" href="#games">Explore Games</a>
+    </div>
+  </section>
+
+  <!-- VIP SERVER: MAIN FEATURE -->
+
+  <section id="vip">
+    <div class="vip">
+
+      <div class="vip-label">
+        FEATURED COMMUNITY · BLOX FRUITS
+      </div>
+
+      <h2>Join My VIP Server</h2>
+
+      <p>
+        เข้าร่วมเซิร์ฟเวอร์ส่วนตัวของผม
+        แล้วมาออกผจญภัยด้วยกันใน Blox Fruits
+      </p>
+
+      <a
+        class="btn vip-button"
+        href="https://www.roblox.com/share?code=27fa5afc911de341b231992133103408&type=Server"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        JOIN VIP SERVER ON ROBLOX ↗
+      </a>
+
+      <small style="display:block;margin-top:10px;color:#c5dcf2">
+        ต้องเข้าสู่ระบบ Roblox ก่อนเข้าร่วม
+        · Roblox login may be required.
+      </small>
+
+    </div>
+  </section>
+
+  <!-- FEATURED GAMES -->
+
+  <section id="games">
+
+    <div class="section-heading">
+      <h2>Featured Games</h2>
+      <p>เกมหลักของ Gaming Hub / Main Games</p>
+    </div>
+
+    <div class="games">
+
+      <article class="game">
+
+        <div class="game-cover silver-cover">
+          <span>01 · EXPLORE THE WORLD</span>
+        </div>
+
+        <div class="game-content">
+          <h3>Silver Palace</h3>
+
+          <p>
+            สำรวจโลกและเรื่องราวของ Silver Palace
+            ติดตามตัวละคร ระบบการเล่น
+            และข้อมูลที่น่าสนใจเกี่ยวกับเกม
+          </p>
+
+          <div class="tags">
+            <span class="tag">Adventure</span>
+            <span class="tag">Exploration</span>
+            <span class="tag">Characters</span>
+          </div>
+
+          <span class="tag">Game information coming soon</span>
+        </div>
+
+      </article>
+
+      <article class="game">
+
+        <div class="game-cover blox-cover">
+          <span>02 · SET SAIL & EXPLORE</span>
+        </div>
+
+        <div class="game-content">
+          <h3>Blox Fruits</h3>
+
+          <p>
+            ออกเดินทาง สำรวจเกาะ ต่อสู้กับศัตรู
+            และพัฒนาตัวละครในโลกของ Blox Fruits
+          </p>
+
+          <div class="tags">
+            <span class="tag">Roblox</span>
+            <span class="tag">Adventure</span>
+            <span class="tag">Combat</span>
+          </div>
+
+          <div class="actions">
+            <a
+              class="btn secondary"
+              href="https://www.roblox.com/games/2753915549/Blox-Fruits"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Game Page ↗
+            </a>
+
+            <a
+              class="btn primary"
+              href="https://www.roblox.com/share?code=27fa5afc911de341b231992133103408&type=Server"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join VIP ↗
+            </a>
+          </div>
+
+        </div>
+
+      </article>
+
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+
+  <section id="community">
+
+    <div class="community">
+      <div>
+        <h2>Community & Contact</h2>
+        <p>ติดตามช่องทางต่าง ๆ และพูดคุยกัน</p>
+      </div>
+
+      <div class="actions">
+        <a
+          class="btn secondary"
+          href="https://discord.gg/Sbp9cKmdz"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Discord ↗
+        </a>
+
+        <a
+          class="btn secondary"
+          href="https://github.com/Shorekeeperi"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub ↗
+        </a>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="container">
+  <p>
+    © 2026 Rcindeirellan · Gaming Hub
+  </p>
+
+  <p>
+    Independent fan-made gaming website.
+    Not affiliated with Roblox or game developers.
+  </p>
+
+  <p>
+    <a href="https://github.com/Shorekeeperi/Shorekeeperi.github.io">
+      Source Repository
+    </a>
+  </p>
+</footer>
+
 </body>
 </html>
