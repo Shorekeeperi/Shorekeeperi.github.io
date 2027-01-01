@@ -99,6 +99,71 @@
     }
     .vip-button:hover { filter: brightness(1.12); transform: translateY(-2px); }
     .vip-note { display: block; margin-top: 9px; color: #9db2ca; font-size: .78rem; }
+    .vip-link-help {
+      margin: 20px 0 0 !important;
+      color: #e4f2ff !important;
+      font-weight: 750;
+    }
+    .vip-link-box {
+      margin-top: 10px;
+      padding: 13px;
+      border: 1px solid rgba(125, 195, 245, .38);
+      border-radius: 13px;
+      background: rgba(4, 14, 27, .68);
+    }
+    .vip-link-label {
+      display: block;
+      margin-bottom: 7px;
+      color: #91cfff;
+      font-size: .7rem;
+      font-weight: 850;
+      letter-spacing: 1.1px;
+    }
+    .vip-link-text {
+      display: block;
+      width: 100%;
+      padding: 10px 11px;
+      border: 1px solid rgba(180, 210, 240, .2);
+      border-radius: 8px;
+      background: rgba(0, 0, 0, .24);
+      color: #fff;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: .82rem;
+      line-height: 1.6;
+      overflow-wrap: anywhere;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .vip-copy-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 14px;
+      border: 1px solid rgba(145, 210, 255, .35);
+      border-radius: 9px;
+      background: linear-gradient(110deg, #155b89, #217fb5);
+      color: #fff;
+      font: inherit;
+      font-size: .86rem;
+      font-weight: 850;
+      cursor: pointer;
+      transition: filter .2s, transform .2s;
+    }
+    .vip-copy-button:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .vip-copy-button:focus-visible { outline: 2px solid #b5e4ff; outline-offset: 3px; }
+    .vip-copy-status {
+      min-height: 1.5em;
+      margin: 7px 0 0 !important;
+      color: #b9d9ef !important;
+      font-size: .78rem !important;
+    }
+    .vip-copy-status.is-success { color: #a6f0c0 !important; }
+    .vip-copy-status.is-error { color: #ffd19b !important; }
+
 
     .section { padding: 10px 0 58px; }
     .section-heading { margin-bottom: 23px; }
@@ -232,6 +297,17 @@
           <a class="vip-button" href="https://www.roblox.com/share?code=14edcecdf4c99841ac5499064ff5313d&type=Server" target="_blank" rel="noopener noreferrer">
             ◈ Join VIP Server ↗
           </a>
+
+          <p class="vip-link-help">เข้าเซิร์ฟเวอร์ผ่าน TikTok ไม่ได้ใช่ไหม?</p>
+          <p>คัดลอกลิงก์ด้านล่าง แล้วนำไปวางใน Chrome หรือเบราว์เซอร์ภายนอกได้เลย</p>
+          <div class="vip-link-box">
+            <span class="vip-link-label">ROBLOX VIP SERVER LINK</span>
+            <code class="vip-link-text" id="vipServerLink">https://www.roblox.com/share?code=14edcecdf4c99841ac5499064ff5313d&type=Server</code>
+            <button class="vip-copy-button" id="copyVipLinkButton" type="button" aria-describedby="vipCopyStatus">
+              ◧ Copy VIP Server Link
+            </button>
+            <p class="vip-copy-status" id="vipCopyStatus" role="status" aria-live="polite">หรือกดค้างที่ลิงก์ด้านบนเพื่อเลือกและคัดลอกด้วยตนเอง</p>
+          </div>
           <span class="vip-note">ต้องมีบัญชี Roblox และแอป Roblox / Roblox account and app required.</span>
         </div>
       </div>
@@ -328,5 +404,15 @@
       <div style="margin-top: 12px;">© 2026 Rcindeirellan. Fan-made project; not an official game website.</div>
     </div>
   </footer>
-</body>
-</html>
+
+  <script>
+    (() => {
+      const linkElement = document.getElementById("vipServerLink");
+      const copyButton = document.getElementById("copyVipLinkButton");
+      const statusElement = document.getElementById("vipCopyStatus");
+
+      if (!linkElement || !copyButton || !statusElement) return;
+
+      const vipServerUrl = linkElement.textContent.trim();
+
+    
